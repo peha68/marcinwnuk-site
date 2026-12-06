@@ -27,6 +27,11 @@
   .tmb-cap { font: 400 .85rem/1.45 var(--sans); color: var(--rock); }
   .tmb-tbl tbody tr { cursor: pointer; }
   .tmb-tbl tbody tr.on td { background: #FFE3D6; }
+  .tmb-day { margin: 0 0 2.2rem; padding-top: .4rem; border-top: 1px solid var(--line-l); }
+  .tmb-day h3 { font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.2; margin: 1rem 0 .3rem; }
+  .tmb-stat { font: 600 .9rem/1.4 var(--sans); color: var(--rock); margin: 0 0 .6rem !important; }
+  .tmb-prof svg { display: block; width: 100%; height: auto; margin: 0 0 .9rem; }
+  .tmb-dl a { font: 600 .95rem/1 var(--sans); }
 </style>
 </head>
 <body class="pg-art">
@@ -49,7 +54,7 @@
   <article class="art-body">
 <div class="art-key"><p class="art-key-h">W skrócie</p><ul>
 <li>Start i meta: Les Houches. Kierunek klasyczny, przeciwnie do ruchu wskazówek zegara.</li>
-<li>11 dni marszu, 10 noclegów. Ok. 170 km i ok. 9500 m w górę.</li>
+<li>11 dni marszu, 10 noclegów. Ok. 171 km i ok. 9500 m w górę.</li>
 <li>Termin: druga połowa czerwca albo pierwsza połowa września 2027, do decyzji.</li>
 <li>Noclegi: schroniska z kolacją i śniadaniem, namiot tylko awaryjnie.</li>
 <li>Koszt przejścia bez dojazdu: ok. 1100 € na osobę, z tego noclegi ok. 750 €.</li>
@@ -66,18 +71,109 @@
 <thead><tr><th>Dzień</th><th>Odcinek</th><th>km</th><th>W górę / w dół</th><th>Nocleg</th><th>Cena</th></tr></thead>
 <tbody>
 <tr data-s="1"><td>1</td><td class="w">Les Houches → Les Contamines → Nant Borrant (Col de Voza)</td><td>22</td><td class="n">1220 / 780 m</td><td class="w">Refuge de Nant Borrant</td><td class="n">62 € <span class="tmb-ok">✓</span></td></tr>
-<tr data-s="2"><td>2</td><td class="w">Nant Borrant → Les Chapieux (Col du Bonhomme, Croix du Bonhomme)</td><td>14</td><td class="n">1000 / 920 m</td><td class="w">Auberge de la Nova</td><td class="n">72 € <span class="tmb-ok">✓</span></td></tr>
-<tr data-s="3"><td>3</td><td class="w">Les Chapieux → Rifugio Elisabetta (Col de la Seigne, granica z Włochami)</td><td>14</td><td class="n">970 / 380 m</td><td class="w">Rifugio Elisabetta Soldini</td><td class="n">ok. 60 € <span class="tmb-q">?</span></td></tr>
-<tr data-s="4"><td>4</td><td class="w">Elisabetta → Maison Vieille (nad Courmayeur)</td><td>10</td><td class="n">460 / 630 m</td><td class="w">Rifugio Maison Vieille</td><td class="n">80 € <span class="tmb-q">?</span></td></tr>
+<tr data-s="2"><td>2</td><td class="w">Nant Borrant → Les Chapieux (Col du Bonhomme, Croix du Bonhomme)</td><td>14</td><td class="n">1000 / 940 m</td><td class="w">Auberge de la Nova</td><td class="n">72 € <span class="tmb-ok">✓</span></td></tr>
+<tr data-s="3"><td>3</td><td class="w">Les Chapieux → Rifugio Elisabetta (Col de la Seigne, granica z Włochami)</td><td>14</td><td class="n">980 / 380 m</td><td class="w">Rifugio Elisabetta Soldini</td><td class="n">ok. 60 € <span class="tmb-q">?</span></td></tr>
+<tr data-s="4"><td>4</td><td class="w">Elisabetta → Maison Vieille (nad Courmayeur)</td><td>10</td><td class="n">450 / 630 m</td><td class="w">Rifugio Maison Vieille</td><td class="n">80 € <span class="tmb-q">?</span></td></tr>
 <tr data-s="5"><td>5</td><td class="w">Maison Vieille → Courmayeur → Rifugio Bonatti</td><td>18</td><td class="n">1030 / 960 m</td><td class="w">Rifugio Walter Bonatti</td><td class="n">74 € <span class="tmb-ok">✓</span></td></tr>
 <tr data-s="6"><td>6</td><td class="w">Bonatti → La Fouly (Grand Col Ferret, granica ze Szwajcarią)</td><td>18</td><td class="n">810 / 1160 m</td><td class="w">Gîte de la Léchère</td><td class="n">75 CHF <span class="tmb-ok">✓</span></td></tr>
-<tr data-s="7"><td>7</td><td class="w">La Fouly → Champex, dojście do Relais d'Arpette ok. 0,7 km</td><td>19</td><td class="n">650 / 680 m</td><td class="w">Relais d'Arpette</td><td class="n">80–85 CHF <span class="tmb-q">?</span></td></tr>
-<tr data-s="8"><td>8</td><td class="w">Champex → Trient przez Bovine (wariant przez Fenêtre d'Arpette trudniejszy)</td><td>15</td><td class="n">690 / 1010 m</td><td class="w">Auberge Mont-Blanc</td><td class="n">70 CHF <span class="tmb-ok">✓</span></td></tr>
+<tr data-s="7"><td>7</td><td class="w">La Fouly → Champex, z dojściem do Relais d'Arpette (ok. 1,4 km)</td><td>20</td><td class="n">640 / 700 m</td><td class="w">Relais d'Arpette</td><td class="n">80–85 CHF <span class="tmb-q">?</span></td></tr>
+<tr data-s="8"><td>8</td><td class="w">Champex → Trient przez Bovine (wariant przez Fenêtre d'Arpette trudniejszy)</td><td>16</td><td class="n">690 / 1010 m</td><td class="w">Auberge Mont-Blanc</td><td class="n">70 CHF <span class="tmb-ok">✓</span></td></tr>
 <tr data-s="9"><td>9</td><td class="w">Trient → Tré-le-Champ (Col de Balme, powrót do Francji)</td><td>14</td><td class="n">1070 / 940 m</td><td class="w">Auberge La Boërne</td><td class="n">60–72 € <span class="tmb-q">?</span></td></tr>
-<tr data-s="10"><td>10</td><td class="w">Tré-le-Champ → Lac Blanc, z dojściem do schroniska ok. 0,8 km</td><td>5</td><td class="n">890 / 140 m</td><td class="w">Refuge du Lac Blanc</td><td class="n">90 € <span class="tmb-ok">✓</span></td></tr>
-<tr data-s="11"><td>11</td><td class="w">Lac Blanc → La Flégère → Brévent → Les Houches</td><td>21</td><td class="n">700 / 1880 m</td><td class="w">koniec trasy</td><td class="n"></td></tr>
+<tr data-s="10"><td>10</td><td class="w">Tré-le-Champ → Lac Blanc (Tête aux Vents, drabinki)</td><td>5</td><td class="n">910 / 0 m</td><td class="w">Refuge du Lac Blanc</td><td class="n">90 € <span class="tmb-ok">✓</span></td></tr>
+<tr data-s="11"><td>11</td><td class="w">Lac Blanc → La Flégère → Brévent → Les Houches</td><td>21</td><td class="n">670 / 2020 m</td><td class="w">koniec trasy</td><td class="n"></td></tr>
 </tbody></table></div>
-<p>Najdłuższy jest dzień 1 (22 km): zamiast w Nant Borrant można spać w Les Contamines, wtedy wychodzi ok. 17 km, a dzień 2 wydłuża się o ok. 5 km. Najwięcej podejść mają dni 1, 9, 5 i 2, najdłuższe zejście dzień 11 (prawie 1900 m w dół).</p>
+<p>Najdłuższe są dni 1 (22 km) i 11 (21 km). Zamiast w Nant Borrant można spać w Les Contamines, wtedy dzień 1 ma ok. 17 km, a dzień 2 wydłuża się o ok. 5 km. Najwięcej podejść mają dni 1, 9, 5 i 2, najdłuższe zejście dzień 11 (ok. 2000 m w dół).</p>
+
+<h2>Etapy dzień po dniu</h2>
+<p>Opisy na podstawie ogólnodostępnych przewodników po TMB, do sprawdzenia z aktualną mapą. Ślady GPX biegną głównym szlakiem z OpenStreetMap, z dojściami do noclegów. Da się je wgrać do zegarka jako trasy (Garmin Connect: Trening i planowanie, Trasy, Importuj). Cała pętla w jednym pliku: <a href="gpx/tmb-calosc.gpx" download>tmb-calosc.gpx</a>.</p>
+<section class="tmb-day" id="dzien-1" data-s="1">
+<h3>Dzień 1: Les Houches → Les Contamines → Nant Borrant</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Z Les Houches (ok. 1000 m) podejście na Col de Voza (1653 m). Pierwsze widoki na lodowiec Bionnassay, potem zejście przez Bionnassay i Champel do Les Contamines. Dalej doliną do sanktuarium Notre-Dame de la Gorge i starą rzymską drogą stromo do Nant Borrant.</p>
+<p>Najdłuższy dzień trasy. Podejście z Les Houches można skrócić kolejką Bellevue. W Les Contamines są sklepy, ostatnie duże zakupy przed Courmayeur. Wariant przez Col de Tricot (most wiszący pod lodowcem Bionnassay) jest trudniejszy i dłuższy.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-01.gpx" download>Pobierz ślad GPX dnia 1</a></p>
+</section>
+<section class="tmb-day" id="dzien-2" data-s="2">
+<h3>Dzień 2: Nant Borrant → Les Chapieux</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Przez Chalet de la Balme i Plan des Dames na Col du Bonhomme (2329 m), potem trawersem na Col de la Croix du Bonhomme (2433 m) ze schroniskiem. Stamtąd długie zejście do Les Chapieux (ok. 1550 m).</p>
+<p>Pierwszy wysoki dzień. W czerwcu pod przełęczami zwykle leżą płaty śniegu. Wariant przez Col des Fours (2665 m) jest wyżej i przy śniegu lepiej go odpuścić. W Les Chapieux jest pole biwakowe.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-02.gpx" download>Pobierz ślad GPX dnia 2</a></p>
+</section>
+<section class="tmb-day" id="dzien-3" data-s="3">
+<h3>Dzień 3: Les Chapieux → Rifugio Elisabetta</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Asfaltową drogą do Ville des Glaciers (latem jeździ tu autobus), przez Refuge des Mottets na Col de la Seigne (2516 m). Na przełęczy granica z Włochami i pierwszy widok na południową stronę Mont Blanc. Zejście do Val Veny, nad Lac Combal i krótkie podejście do Elisabetty pod lodowcem Lée Blanche.</p>
+<p>Na Col de la Seigne śnieg trzyma się w czerwcu długo. Wariant przez Pyramides Calcaires jest trudniejszy, tylko przy dobrej pogodzie. Elisabetta to jedyne schronisko z tabeli bez potwierdzonego cennika i sezonu.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-03.gpx" download>Pobierz ślad GPX dnia 3</a></p>
+</section>
+<section class="tmb-day" id="dzien-4" data-s="4">
+<h3>Dzień 4: Rifugio Elisabetta → Maison Vieille</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Doliną obok Lac Combal, potem podejście przez Arp Vieille na grzbiet Mont Favre (ok. 2400 m). Długi balkon z widokiem na lodowiec Miage i ścianę Mont Blanc od strony włoskiej, potem zejście nad Lac Chécrouit do Maison Vieille.</p>
+<p>Krótki dzień z najpiękniejszymi widokami we Włoszech. Przy złej pogodzie można zejść niżej, doliną Val Veny. Z Maison Vieille do Courmayeur jeździ kolejka z Dolonne.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-04.gpx" download>Pobierz ślad GPX dnia 4</a></p>
+</section>
+<section class="tmb-day" id="dzien-5" data-s="5">
+<h3>Dzień 5: Maison Vieille → Courmayeur → Rifugio Bonatti</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Strome zejście do Dolonne i Courmayeur (ok. 1200 m), potem jeszcze bardziej strome podejście do Rifugio Bertone (1989 m). Dalej balkonem nad Val Ferret, z widokiem na Grandes Jorasses, do Rifugio Bonatti.</p>
+<p>W Courmayeur sklepy, bankomat i apteka. Przy dobrej pogodzie można iść wyżej, przez Mont de la Saxe i Tête Bernarda (ok. 2500 m). Bonatti jest najtrudniejsze do zarezerwowania.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-05.gpx" download>Pobierz ślad GPX dnia 5</a></p>
+</section>
+<section class="tmb-day" id="dzien-6" data-s="6">
+<h3>Dzień 6: Rifugio Bonatti → La Fouly</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Zejście do Arnouvaz (ok. 1770 m), podejście przez Rifugio Elena na Grand Col Ferret (2537 m), najwyższy punkt głównej trasy i granicę ze Szwajcarią. Potem długie zejście przez La Peule i wioskę Ferret do La Fouly.</p>
+<p>W czerwcu po szwajcarskiej stronie przełęczy może leżeć śnieg. Z Arnouvaz i z Ferret kursują autobusy, gdyby trzeba było skrócić dzień. W La Fouly jest sklep i kemping.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-06.gpx" download>Pobierz ślad GPX dnia 6</a></p>
+</section>
+<section class="tmb-day" id="dzien-7" data-s="7">
+<h3>Dzień 7: La Fouly → Champex → Relais d'Arpette</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Najłatwiejszy dzień. Wzdłuż rzeki Drance przez Praz-de-Fort i Issert (ok. 1050 m), potem lasem do jeziora w Champex (ok. 1470 m). Do Relais d'Arpette jeszcze ok. 1,4 km w górę doliny Arpette.</p>
+<p>Dobry dzień na odpoczynek, pranie i zakupy w Champex (sklep, bankomat). Autobusy jeżdżą z La Fouly i z Champex do Orsières.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-07.gpx" download>Pobierz ślad GPX dnia 7</a></p>
+</section>
+<section class="tmb-day" id="dzien-8" data-s="8">
+<h3>Dzień 8: Relais d'Arpette → Trient</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Wariant główny: przez Plan de l'Au na halę Bovine (ok. 2000 m) z widokiem na dolinę Rodanu i Martigny, zejście na Col de la Forclaz (1526 m) i do Trient (ok. 1300 m).</p>
+<p>Wariant przez Fenêtre d'Arpette (2665 m) prowadzi stromym rumowiskiem, z widokiem na lodowiec Trient. Tylko przy dobrej pogodzie i bez śniegu, w czerwcu często odpada. Na Col de la Forclaz jest hotel i przystanek autobusu do Martigny.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-08.gpx" download>Pobierz ślad GPX dnia 8</a></p>
+</section>
+<section class="tmb-day" id="dzien-9" data-s="9">
+<h3>Dzień 9: Trient → Tré-le-Champ</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Podejście przez Les Tseppes albo przez Les Grands na Col de Balme (2191 m). Na przełęczy granica francuska i widok w głąb doliny Chamonix na cały masyw. Zejście do Le Tour albo grzbietem Aiguillette des Posettes do Tré-le-Champ.</p>
+<p>Ostatni duży podjazd z Szwajcarii. W Argentière, niedaleko Tré-le-Champ, są sklepy i kolej do Chamonix.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-09.gpx" download>Pobierz ślad GPX dnia 9</a></p>
+</section>
+<section class="tmb-day" id="dzien-10" data-s="10">
+<h3>Dzień 10: Tré-le-Champ → Lac Blanc</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Krótki, stromy dzień. Przez Aiguillette d'Argentière, drabinkami i metalowymi stopniami na Tête aux Vents (ok. 2130 m), dalej przez jeziora Chéserys do Lac Blanc (2352 m). Najbardziej znany widok na Mont Blanc z całej trasy.</p>
+<p>Drabinki są eksponowane, ale nie wymagają sprzętu. Kto ich nie chce, może iść przez Col des Montets. Wolne popołudnie nad jeziorem, o zachodzie i świcie widok jest najlepszy.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-10.gpx" download>Pobierz ślad GPX dnia 10</a></p>
+</section>
+<section class="tmb-day" id="dzien-11" data-s="11">
+<h3>Dzień 11: Lac Blanc → La Flégère → Brévent → Les Houches</h3>
+<p class="tmb-stat"></p>
+<div class="tmb-prof"></div>
+<p>Zejście do La Flégère (ok. 1880 m), trawers do Planpraz i podejście na Col du Brévent i Le Brévent (2525 m) z widokiem na Mont Blanc wprost przez dolinę. Potem bardzo długie zejście przez Bellachat do Les Houches.</p>
+<p>Ok. 2000 m w dół w jednym dniu, mocno na kolana. Kolejki z La Flégère i z Brévent skracają dzień, gdyby pogoda albo nogi odmówiły.</p>
+<p class="tmb-dl"><a href="gpx/tmb-dzien-11.gpx" download>Pobierz ślad GPX dnia 11</a></p>
+</section>
 
 <h2>Szacunkowy koszt przejścia</h2>
 <p>Bez dojazdu do Les Houches i z powrotem, ten policzymy osobno. Kwoty na jedną osobę, kurs ok. 1 CHF = 1,07 €.</p>
@@ -226,6 +322,22 @@
   const all = L.featureGroup(lines); map.fitBounds(all.getBounds(), { padding: [20, 20] });
   rows.forEach((r, i) => r.addEventListener('click', () => { pick(i, true); document.getElementById('map').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }));
   map.on('popupclose', () => pick(null));
+  const W = 640, H = 120, P = 26;
+  const yMin = 900, yMax = 2700;
+  data.stages.forEach((st, i) => {
+    const box = document.getElementById('dzien-' + (i + 1)); if (!box) return;
+    box.querySelector('.tmb-stat').textContent = st.km.toLocaleString('pl-PL') + ' km, w górę ' + st.up + ' m, w dół ' + st.dn + ' m, najwyżej ' + st.max + ' m';
+    const pr = st.prof, xMax = 23;
+    const X = k => P + k / xMax * (W - P - 6), Y = e => 8 + (yMax - e) / (yMax - yMin) * (H - 28);
+    const pts = pr.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ');
+    const col = i % 2 ? '#1D4ED8' : '#FF6B2C';
+    let g = '';
+    for (const e of [1000, 1500, 2000, 2500]) g += '<line x1="' + P + '" x2="' + (W - 6) + '" y1="' + Y(e) + '" y2="' + Y(e) + '" stroke="#D5DBDF" stroke-width=".6"/><text x="' + (P - 4) + '" y="' + (Y(e) + 3) + '" font-size="9" fill="#66717C" text-anchor="end">' + e + '</text>';
+    for (let k = 0; k <= 22; k += 2) g += '<text x="' + X(k) + '" y="' + (H - 6) + '" font-size="9" fill="#66717C" text-anchor="middle">' + k + '</text>';
+    box.querySelector('.tmb-prof').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Profil wysokości dnia ' + (i + 1) + '">' + g +
+      '<polygon points="' + X(0) + ',' + Y(yMin) + ' ' + pts + ' ' + X(pr[pr.length - 1][0]) + ',' + Y(yMin) + '" fill="' + col + '" fill-opacity=".18"/>' +
+      '<polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.6"/></svg>';
+  });
 })();
 </script>
 </body>
