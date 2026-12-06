@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMB 2027: plan wyprawy</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1419">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/InterDisplay-Black.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/SourceSerif4-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=20">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  .tmb-tbl table { font-size: .85rem; }
+  .art-wrap, .art-body { min-width: 0; }
+  .tbl { max-width: 100%; }
+  .tmb-tbl td.n { white-space: nowrap; }
+  .tmb-tbl td.w { min-width: 9rem; }
+  .tmb-ok { color: #2E7D4F; font-weight: 600; }
+  .tmb-q { color: #C4481A; font-weight: 600; }
+  .tmb-map { height: 520px; margin: .5rem 0 .8rem; border-radius: 6px; overflow: hidden; background: #E7EBE8; }
+  @media (max-width: 760px) { .tmb-map { height: 420px; margin-inline: calc(-1 * var(--gutter)); border-radius: 0; } }
+  .tmb-pin { width: 24px; height: 24px; border-radius: 50%; background: #0F1419; color: #F3F5F2; border: 2px solid #F3F5F2;
+    font: 700 12px/20px Inter, system-ui, sans-serif; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  .tmb-pin.home { background: #FF6B2C; }
+  .tmb-cap { font: 400 .85rem/1.45 var(--sans); color: var(--rock); }
+  .tmb-tbl tbody tr { cursor: pointer; }
+  .tmb-tbl tbody tr.on td { background: #FFE3D6; }
+</style>
+</head>
+<body class="pg-art">
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="top top-solid">
+  <a class="brand" href="/">Marcin Wnuk</a>
+</header>
+<main id="tresc">
+<header class="art-hero">
+  <div class="wrap">
+    <div class="art-hin">
+      <p class="crumb">Plan wyprawy</p>
+      <h1>Tour du Mont Blanc, czerwiec 2027</h1>
+      <p class="art-lead">Wszystko, co ustaliliśmy o TMB w jednym miejscu: trasa dzień po dniu, noclegi, ceny, rezerwacje i lista spraw do załatwienia.</p>
+      <p class="art-by">Stan na 6 grudnia 2026. Strona robocza, będzie uzupełniana.</p>
+    </div>
+  </div>
+</header>
+<div class="wrap art-wrap">
+  <article class="art-body">
+<div class="art-key"><p class="art-key-h">W skrócie</p><ul>
+<li>Start i meta: Les Houches. Kierunek klasyczny, przeciwnie do ruchu wskazówek zegara.</li>
+<li>11 dni marszu, 10 noclegów. Ok. 170 km i ok. 9500 m w górę.</li>
+<li>Termin: druga połowa czerwca 2027 (dokładne daty do ustalenia).</li>
+<li>Noclegi: schroniska z kolacją i śniadaniem, namiot tylko awaryjnie.</li>
+<li>Koszt przejścia bez dojazdu: ok. 1100 € na osobę, z tego noclegi ok. 750 €.</li>
+<li>Rezerwacje na 2027 są otwarte od 15 października 2026.</li>
+</ul></div>
+
+<h2>Mapa etapów</h2>
+<div id="map" class="tmb-map" role="img" aria-label="Mapa trasy Tour du Mont Blanc podzielonej na 11 etapów"></div>
+<p class="tmb-cap">Kliknij odcinek na mapie albo wiersz w tabeli, żeby zobaczyć etap. Kolejne etapy są na przemian pomarańczowe i niebieskie, numery to noclegi. Trasa: główny szlak TMB z OpenStreetMap, mapa © OpenStreetMap, SRTM, styl OpenTopoMap (CC-BY-SA).</p>
+
+<h2>Trasa i noclegi</h2>
+<p>Dystanse i przewyższenia są policzone po głównym szlaku TMB z OpenStreetMap, z wysokościami z modelu terenu SRTM 30 m, więc mogą się różnić od zegarka o kilka procent. Ceny dotyczą jednej osoby w sali wieloosobowej z kolacją i śniadaniem. <span class="tmb-ok">✓</span> to cennik na 2026, <span class="tmb-q">?</span> to cena niepewna, do potwierdzenia w schronisku.</p>
+<div class="tbl tmb-tbl"><table>
+<thead><tr><th>Dzień</th><th>Odcinek</th><th>km</th><th>W górę / w dół</th><th>Nocleg</th><th>Cena</th></tr></thead>
+<tbody>
+<tr data-s="1"><td>1</td><td class="w">Les Houches → Les Contamines → Nant Borrant (Col de Voza)</td><td>22</td><td class="n">1220 / 780 m</td><td class="w">Refuge de Nant Borrant</td><td class="n">62 € <span class="tmb-ok">✓</span></td></tr>
+<tr data-s="2"><td>2</td><td class="w">Nant Borrant → Les Chapieux (Col du Bonhomme, Croix du Bonhomme)</td><td>14</td><td class="n">1000 / 920 m</td><td class="w">Auberge de la Nova</td><td class="n">72 € <span class="tmb-ok">✓</span></td></tr>
+<tr data-s="3"><td>3</td><td class="w">Les Chapieux → Rifugio Elisabetta (Col de la Seigne, granica z Włochami)</td><td>14</td><td class="n">970 / 380 m</td><td class="w">Rifugio Elisabetta Soldini</td><td class="n">ok. 60 € <span class="tmb-q">?</span></td></tr>
+<tr data-s="4"><td>4</td><td class="w">Elisabetta → Maison Vieille (nad Courmayeur)</td><td>10</td><td class="n">460 / 630 m</td><td class="w">Rifugio Maison Vieille</td><td class="n">80 € <span class="tmb-q">?</span></td></tr>
+<tr data-s="5"><td>5</td><td class="w">Maison Vieille → Courmayeur → Rifugio Bonatti</td><td>18</td><td class="n">1030 / 960 m</td><td class="w">Rifugio Walter Bonatti</td><td class="n">74 € <span class="tmb-ok">✓</span></td></tr>
+<tr data-s="6"><td>6</td><td class="w">Bonatti → La Fouly (Grand Col Ferret, granica ze Szwajcarią)</td><td>18</td><td class="n">810 / 1160 m</td><td class="w">Gîte de la Léchère</td><td class="n">75 CHF <span class="tmb-ok">✓</span></td></tr>
+<tr data-s="7"><td>7</td><td class="w">La Fouly → Champex, dojście do Relais d'Arpette ok. 0,7 km</td><td>19</td><td class="n">650 / 680 m</td><td class="w">Relais d'Arpette</td><td class="n">80–85 CHF <span class="tmb-q">?</span></td></tr>
+<tr data-s="8"><td>8</td><td class="w">Champex → Trient przez Bovine (wariant przez Fenêtre d'Arpette trudniejszy)</td><td>15</td><td class="n">690 / 1010 m</td><td class="w">Auberge Mont-Blanc</td><td class="n">70 CHF <span class="tmb-ok">✓</span></td></tr>
+<tr data-s="9"><td>9</td><td class="w">Trient → Tré-le-Champ (Col de Balme, powrót do Francji)</td><td>14</td><td class="n">1070 / 940 m</td><td class="w">Auberge La Boërne</td><td class="n">60–72 € <span class="tmb-q">?</span></td></tr>
+<tr data-s="10"><td>10</td><td class="w">Tré-le-Champ → Lac Blanc, z dojściem do schroniska ok. 0,8 km</td><td>5</td><td class="n">890 / 140 m</td><td class="w">Refuge du Lac Blanc</td><td class="n">90 € <span class="tmb-ok">✓</span></td></tr>
+<tr data-s="11"><td>11</td><td class="w">Lac Blanc → La Flégère → Brévent → Les Houches</td><td>21</td><td class="n">700 / 1880 m</td><td class="w">koniec trasy</td><td class="n"></td></tr>
+</tbody></table></div>
+<p>Najdłuższy jest dzień 1 (22 km): zamiast w Nant Borrant można spać w Les Contamines, wtedy wychodzi ok. 17 km, a dzień 2 wydłuża się o ok. 5 km. Najwięcej podejść mają dni 1, 9, 5 i 2, najdłuższe zejście dzień 11 (prawie 1900 m w dół).</p>
+
+<h2>Szacunkowy koszt przejścia</h2>
+<p>Bez dojazdu do Les Houches i z powrotem, ten policzymy osobno. Kwoty na jedną osobę, kurs ok. 1 CHF = 1,07 €.</p>
+<div class="tbl"><table>
+<thead><tr><th>Pozycja</th><th>Kwota</th><th>Uwagi</th></tr></thead>
+<tbody>
+<tr><td>Noclegi we Francji i we Włoszech (7 nocy)</td><td>ok. 505 €</td><td>z kolacją i śniadaniem</td></tr>
+<tr><td>Noclegi w Szwajcarii (3 noce)</td><td>ok. 245 €</td><td>225–230 CHF</td></tr>
+<tr><td>Opłaty turystyczne</td><td>ok. 20 €</td><td>1–2,40 za noc, nie zawsze wliczone</td></tr>
+<tr><td>Prowiant na drogę (11 dni)</td><td>ok. 150 €</td><td>pakiet ze schroniska 13–14 € lub CHF, w sklepach w dolinach taniej</td></tr>
+<tr><td>Napoje, przekąski, prysznice</td><td>ok. 110 €</td><td>ok. 10 € dziennie, szacunek</td></tr>
+<tr><td>Ubezpieczenie z ratownictwem</td><td>ok. 80 €</td><td>np. Alpenverein, tak jak przy Mont Blanc (ok. 350 zł)</td></tr>
+<tr><td>Razem</td><td>ok. 1100 €</td><td>realnie 1000–1200 €, ok. 4300–5200 zł</td></tr>
+</tbody></table></div>
+<p>Poza tym rachunkiem: nocleg przed startem w Les Houches, ewentualne wyciągi skracające podejścia, sprzęt. W schroniskach obowiązkowa jest wkładka do śpiwora (prześcieradło).</p>
+
+<h2>Rezerwacje</h2>
+<ul>
+<li>Większość schronisk rezerwuje się na <a href="https://www.montourdumontblanc.com/">montourdumontblanc.com</a>. Rezerwacje na lato 2027 ruszyły 15 października 2026.</li>
+<li>Przy rezerwacji płaci się zaliczkę, nie całość. Przy rezygnacji ponad 30 dni przed noclegiem wraca 80% zaliczki. Później zwrotu nie ma, chyba że wykupi się ubezpieczenie od rezygnacji (zwraca 95% zaliczki).</li>
+<li>Refuge de la Flégère rezerwuje się osobno, przez formularz schroniska (podobno od 5 stycznia 2027).</li>
+<li>Rifugio Elisabetta: rezerwacja obowiązkowa, aktualnego cennika i dat sezonu brak. Do sprawdzenia na <a href="https://www.rifugioelisabetta.com/">rifugioelisabetta.com</a> albo pod numerem +39 0165 844 080. Zapasowo: Cabane du Combal lub Rifugio Monte Bianco.</li>
+<li>Od 2027 r. kto idzie francuską część trasy bez przerwy, ma mieć rezerwację na każdą noc. Szczegóły nie są jeszcze ostateczne.</li>
+</ul>
+<p>Kolejność: najpierw Bonatti, Lac Blanc i Elisabetta, bo kończą się najszybciej (razem ok. 225 € na osobę). Resztę można zarezerwować później, w dolinach jest więcej miejsc.</p>
+
+<h2>Czerwiec na TMB</h2>
+<p>Na początku czerwca na wysokich przełęczach (Col des Fours, Col de la Seigne, Fenêtre d'Arpette) zwykle leży jeszcze śnieg, a część schronisk otwiera się dopiero około połowy miesiąca. Dlatego celujemy w drugą połowę czerwca. Daty otwarcia każdego schroniska na 2027 r. trzeba sprawdzić przed rezerwacją. Przy śniegu na Col des Fours i Fenêtre d'Arpette są łatwiejsze warianty obejścia.</p>
+
+<h2>Bezpieczeństwo</h2>
+<ul>
+<li>Numer alarmowy: 112 we Francji, we Włoszech i w Szwajcarii. W Szwajcarii także 1414 (Rega).</li>
+<li>Plan dzień po dniu z nazwami schronisk zostaje u kogoś w domu.</li>
+<li>Udostępnianie lokalizacji z zegarka Garmin (LiveTrack lub inReach).</li>
+<li>Ubezpieczenie z ratownictwem górskim i transportem we wszystkich trzech krajach.</li>
+</ul>
+
+<h2>Do ustalenia</h2>
+<ul>
+<li>Dokładne daty wyjścia.</li>
+<li>Czy idziemy we dwóch.</li>
+<li>Dzień 8: przez Bovine czy przez Fenêtre d'Arpette.</li>
+<li>Dojazd do Les Houches i powrót (koszt policzymy osobno).</li>
+<li>Ubezpieczenie.</li>
+<li>Lista sprzętu i wspólne rzeczy.</li>
+<li>Ceny i zaliczki dla schronisk ze znakiem zapytania.</li>
+</ul>
+
+<h2>Linki</h2>
+<ul>
+<li><a href="https://www.montourdumontblanc.com/en/actualites/booking-a-refuge-the-complete-guide">Rezerwacja schronisk na TMB, oficjalny poradnik</a></li>
+<li><a href="https://www.montourdumontblanc.com/en/faq">Najczęstsze pytania i zasady rezygnacji</a></li>
+<li><a href="https://www.tmb-guide.com/en/refuges/">TMB Guide: lista schronisk</a></li>
+<li><a href="https://www.tmb-guide.com/en/blog/tour-du-mont-blanc-cost/">TMB Guide: koszty wyprawy</a></li>
+<li><a href="https://camdewoods.com/en/tour-du-mont-blanc-refuges/">Schroniska TMB: ceny i mapa</a></li>
+<li><a href="https://www.alltrails.com/blog/planning-to-hike-the-tour-du-mont-blanc-in-2027-heres-what-might-change-and-why">Co się zmienia na TMB w 2027 r.</a></li>
+</ul>
+  </article>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-c">© 2026 Marcin Wnuk.</p>
+  </div>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(async function () {
+  const map = L.map('map', { scrollWheelZoom: false });
+  L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM, <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }).addTo(map);
+  const data = await (await fetch('etapy.json')).json();
+  const rows = [...document.querySelectorAll('.tmb-tbl tbody tr')];
+  const lines = [];
+  const info = i => { const c = rows[i].cells; return '<b>Dzień ' + (i + 1) + '</b><br>' + c[1].textContent + '<br>' + c[2].textContent + ' km, w górę / w dół ' + c[3].textContent + (c[4].textContent && i < 10 ? '<br>Nocleg: ' + c[4].textContent : ''); };
+  function pick(i, zoom) {
+    lines.forEach((l, k) => l.setStyle({ weight: k === i ? 7 : 4, opacity: i === null || k === i ? .95 : .45 }));
+    rows.forEach((r, k) => r.classList.toggle('on', k === i));
+    if (i === null) return;
+    if (zoom) map.fitBounds(lines[i].getBounds(), { padding: [30, 30] });
+    lines[i].openPopup();
+  }
+  data.stages.forEach((st, i) => {
+    const l = L.polyline(st.line, { color: i % 2 ? '#1D4ED8' : '#FF6B2C', weight: 4, opacity: .95 }).addTo(map);
+    l.bindPopup(info(i)); l.on('click', () => pick(i, false)); lines.push(l);
+  });
+  data.huts.forEach((h, i) => {
+    const icon = L.divIcon({ className: '', html: '<div class="tmb-pin' + (i ? '' : ' home') + '">' + (i ? i : 'S') + '</div>', iconSize: [24, 24], iconAnchor: [12, 12] });
+    L.marker(h.ll, { icon, title: h.name }).addTo(map).bindTooltip(i ? 'Nocleg ' + i + ': ' + h.name : 'Start i meta: Les Houches');
+  });
+  const all = L.featureGroup(lines); map.fitBounds(all.getBounds(), { padding: [20, 20] });
+  rows.forEach((r, i) => r.addEventListener('click', () => { pick(i, true); document.getElementById('map').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }));
+  map.on('popupclose', () => pick(null));
+})();
+</script>
+</body>
+</html>
