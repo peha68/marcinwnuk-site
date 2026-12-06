@@ -34,6 +34,8 @@
   .tmb-dl a { font: 600 .95rem/1 var(--sans); }
   .tmb-warn { font: 400 .95rem/1.55 var(--sans); background: #FFF4EC; border-left: 3px solid var(--signal); padding: .6rem .9rem; border-radius: 0 6px 6px 0; }
   .leaflet-control-layers { font: 400 12px/1.4 var(--sans); }
+  .tmb-mini { height: 280px; margin: .2rem 0 .9rem; border-radius: 6px; overflow: hidden; background: #E7EBE8; }
+  @media (max-width: 760px) { .tmb-mini { height: 240px; } }
 </style>
 </head>
 <body class="pg-art">
@@ -91,6 +93,7 @@
 <section class="tmb-day" id="dzien-1" data-s="1">
 <h3>Dzień 1: Les Houches → Les Contamines → Nant Borrant</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-1" role="img" aria-label="Mapa dnia 1"></div>
 <div class="tmb-prof"></div>
 <p>Z Les Houches (ok. 1000 m) podejście na Col de Voza (1653 m). Pierwsze widoki na lodowiec Bionnassay, potem zejście przez Bionnassay i Champel do Les Contamines. Dalej doliną do sanktuarium Notre-Dame de la Gorge i starą rzymską drogą stromo do Nant Borrant.</p>
 <p>Najdłuższy dzień trasy. Podejście z Les Houches można skrócić kolejką Bellevue. W Les Contamines są sklepy, ostatnie duże zakupy przed Courmayeur. Wariant przez Col de Tricot (most wiszący pod lodowcem Bionnassay) jest trudniejszy i dłuższy.</p>
@@ -100,6 +103,7 @@
 <section class="tmb-day" id="dzien-2" data-s="2">
 <h3>Dzień 2: Nant Borrant → Les Chapieux</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-2" role="img" aria-label="Mapa dnia 2"></div>
 <div class="tmb-prof"></div>
 <p>Przez Chalet de la Balme i Plan des Dames na Col du Bonhomme (2329 m), potem trawersem na Col de la Croix du Bonhomme (2433 m) ze schroniskiem. Stamtąd długie zejście do Les Chapieux (ok. 1550 m).</p>
 <p>Pierwszy wysoki dzień. W czerwcu pod przełęczami zwykle leżą płaty śniegu. Wariant przez Col des Fours (2665 m) jest wyżej i przy śniegu lepiej go odpuścić. W Les Chapieux jest pole biwakowe.</p>
@@ -109,6 +113,7 @@
 <section class="tmb-day" id="dzien-3" data-s="3">
 <h3>Dzień 3: Les Chapieux → Rifugio Elisabetta</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-3" role="img" aria-label="Mapa dnia 3"></div>
 <div class="tmb-prof"></div>
 <p>Asfaltową drogą do Ville des Glaciers (latem jeździ tu autobus), przez Refuge des Mottets na Col de la Seigne (2516 m). Na przełęczy granica z Włochami i pierwszy widok na południową stronę Mont Blanc. Zejście do Val Veny, nad Lac Combal i krótkie podejście do Elisabetty pod lodowcem Lée Blanche.</p>
 <p>Na Col de la Seigne śnieg trzyma się w czerwcu długo. Wariant przez Pyramides Calcaires jest trudniejszy, tylko przy dobrej pogodzie. Elisabetta to jedyne schronisko z tabeli bez potwierdzonego cennika i sezonu.</p>
@@ -118,6 +123,7 @@
 <section class="tmb-day" id="dzien-4" data-s="4">
 <h3>Dzień 4: Rifugio Elisabetta → Maison Vieille</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-4" role="img" aria-label="Mapa dnia 4"></div>
 <div class="tmb-prof"></div>
 <p>Doliną obok Lac Combal, potem podejście przez Arp Vieille na grzbiet Mont Favre (ok. 2400 m). Długi balkon z widokiem na lodowiec Miage i ścianę Mont Blanc od strony włoskiej, potem zejście nad Lac Chécrouit do Maison Vieille.</p>
 <p>Krótki dzień z najpiękniejszymi widokami we Włoszech. Przy złej pogodzie można zejść niżej, doliną Val Veny. Z Maison Vieille do Courmayeur jeździ kolejka z Dolonne.</p>
@@ -127,6 +133,7 @@
 <section class="tmb-day" id="dzien-5" data-s="5">
 <h3>Dzień 5: Maison Vieille → Courmayeur → Rifugio Bonatti</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-5" role="img" aria-label="Mapa dnia 5"></div>
 <div class="tmb-prof"></div>
 <p>Strome zejście do Dolonne i Courmayeur (ok. 1200 m), potem jeszcze bardziej strome podejście do Rifugio Bertone (1989 m). Dalej balkonem nad Val Ferret, z widokiem na Grandes Jorasses, do Rifugio Bonatti.</p>
 <p>W Courmayeur sklepy, bankomat i apteka. Przy dobrej pogodzie można iść wyżej, przez Mont de la Saxe i Tête Bernarda (ok. 2500 m). Bonatti jest najtrudniejsze do zarezerwowania.</p>
@@ -136,6 +143,7 @@
 <section class="tmb-day" id="dzien-6" data-s="6">
 <h3>Dzień 6: Rifugio Bonatti → La Fouly</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-6" role="img" aria-label="Mapa dnia 6"></div>
 <div class="tmb-prof"></div>
 <p>Zejście do Arnouvaz (ok. 1770 m), podejście przez Rifugio Elena na Grand Col Ferret (2537 m), najwyższy punkt głównej trasy i granicę ze Szwajcarią. Potem długie zejście przez La Peule i wioskę Ferret do La Fouly.</p>
 <p>W czerwcu po szwajcarskiej stronie przełęczy może leżeć śnieg. Z Arnouvaz i z Ferret kursują autobusy, gdyby trzeba było skrócić dzień. W La Fouly jest sklep i kemping.</p>
@@ -145,6 +153,7 @@
 <section class="tmb-day" id="dzien-7" data-s="7">
 <h3>Dzień 7: La Fouly → Champex → Relais d'Arpette</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-7" role="img" aria-label="Mapa dnia 7"></div>
 <div class="tmb-prof"></div>
 <p>Najłatwiejszy dzień. Wzdłuż rzeki Drance przez Praz-de-Fort i Issert (ok. 1050 m), potem lasem do jeziora w Champex (ok. 1470 m). Do Relais d'Arpette jeszcze ok. 1,4 km w górę doliny Arpette.</p>
 <p>Dobry dzień na odpoczynek, pranie i zakupy w Champex (sklep, bankomat). Autobusy jeżdżą z La Fouly i z Champex do Orsières.</p>
@@ -154,6 +163,7 @@
 <section class="tmb-day" id="dzien-8" data-s="8">
 <h3>Dzień 8: Relais d'Arpette → Trient</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-8" role="img" aria-label="Mapa dnia 8"></div>
 <div class="tmb-prof"></div>
 <p>Wariant główny: przez Plan de l'Au na halę Bovine (ok. 2000 m) z widokiem na dolinę Rodanu i Martigny, zejście na Col de la Forclaz (1526 m) i do Trient (ok. 1300 m).</p>
 <p>Wariant przez Fenêtre d'Arpette (2665 m) prowadzi stromym rumowiskiem, z widokiem na lodowiec Trient. Tylko przy dobrej pogodzie i bez śniegu, w czerwcu często odpada. Na Col de la Forclaz jest hotel i przystanek autobusu do Martigny.</p>
@@ -163,6 +173,7 @@
 <section class="tmb-day" id="dzien-9" data-s="9">
 <h3>Dzień 9: Trient → Tré-le-Champ</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-9" role="img" aria-label="Mapa dnia 9"></div>
 <div class="tmb-prof"></div>
 <p>Podejście przez Les Tseppes albo przez Les Grands na Col de Balme (2191 m). Na przełęczy granica francuska i widok w głąb doliny Chamonix na cały masyw. Zejście do Le Tour albo grzbietem Aiguillette des Posettes do Tré-le-Champ.</p>
 <p>Ostatni duży podjazd z Szwajcarii. W Argentière, niedaleko Tré-le-Champ, są sklepy i kolej do Chamonix.</p>
@@ -172,6 +183,7 @@
 <section class="tmb-day" id="dzien-10" data-s="10">
 <h3>Dzień 10: Tré-le-Champ → Lac Blanc</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-10" role="img" aria-label="Mapa dnia 10"></div>
 <div class="tmb-prof"></div>
 <p>Krótki, stromy dzień. Przez Aiguillette d'Argentière, drabinkami i metalowymi stopniami na Tête aux Vents (ok. 2130 m), dalej przez jeziora Chéserys do Lac Blanc (2352 m). Najbardziej znany widok na Mont Blanc z całej trasy.</p>
 <p>Drabinki są eksponowane, ale nie wymagają sprzętu. Kto ich nie chce, może iść przez Col des Montets. Wolne popołudnie nad jeziorem, o zachodzie i świcie widok jest najlepszy.</p>
@@ -181,6 +193,7 @@
 <section class="tmb-day" id="dzien-11" data-s="11">
 <h3>Dzień 11: Lac Blanc → La Flégère → Brévent → Les Houches</h3>
 <p class="tmb-stat"></p>
+<div class="tmb-mini" id="mapa-11" role="img" aria-label="Mapa dnia 11"></div>
 <div class="tmb-prof"></div>
 <p>Zejście do La Flégère (ok. 1880 m), trawers do Planpraz i podejście na Col du Brévent i Le Brévent (2525 m) z widokiem na Mont Blanc wprost przez dolinę. Potem bardzo długie zejście przez Bellachat do Les Houches.</p>
 <p>Ok. 2000 m w dół w jednym dniu, mocno na kolana. Kolejki z La Flégère i z Brévent skracają dzień, gdyby pogoda albo nogi odmówiły.</p>
@@ -503,6 +516,26 @@
   L.control.layers(null, { 'Warianty (fioletowe)': vLayer, 'Woda pitna (niebieskie)': pl.water, 'Sklepy (zielone)': pl.shop, 'Bankomaty (czarne)': pl.atm }, { collapsed: innerWidth < 600 }).addTo(map);
   rows.forEach((r, i) => r.addEventListener('click', () => { pick(i, true); document.getElementById('map').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }));
   map.on('popupclose', () => pick(null));
+  // Small map per day, created when the card scrolls into view.
+  const mk = (ll, t, cls) => L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="tmb-pin' + (cls || '') + '">' + t + '</div>', iconSize: [24, 24], iconAnchor: [12, 12] }) });
+  const mini = i => {
+    const el = document.getElementById('mapa-' + (i + 1)); if (!el || el.dataset.done) return; el.dataset.done = 1;
+    const m = L.map(el, { scrollWheelZoom: false, attributionControl: true });
+    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM, OpenTopoMap (CC-BY-SA)' }).addTo(m);
+    const st = data.stages[i];
+    const line = L.polyline(st.line, { color: i % 2 ? '#1D4ED8' : '#FF6B2C', weight: 5, opacity: .95 }).addTo(m);
+    data.variants.filter(v => v.day === i + 1).forEach(v => L.polyline(v.line, { color: '#7C3AED', weight: 3.5, opacity: .9, dashArray: '6 6' })
+      .bindTooltip('Wariant: ' + v.name).addTo(m));
+    data.poi.filter(x => x.day === i + 1).forEach(x => L.circleMarker(x.ll, { radius: 4.5, color: '#fff', weight: 1.5, fillColor: POI[x.t][1], fillOpacity: 1 })
+      .bindTooltip(POI[x.t][0] + (x.n ? ': ' + x.n : '')).addTo(m));
+    mk(data.huts[i].ll, i ? i : 'S', i ? '' : ' home').bindTooltip(i ? 'Start: ' + data.huts[i].name : 'Start: Les Houches').addTo(m);
+    mk(i < 10 ? data.huts[i + 1].ll : data.huts[0].ll, i < 10 ? i + 1 : 'S', i < 10 ? '' : ' home').bindTooltip(i < 10 ? 'Nocleg: ' + data.huts[i + 1].name : 'Meta: Les Houches').addTo(m);
+    m.fitBounds(line.getBounds(), { padding: [18, 18] });
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mini(+e.target.id.split('-')[1] - 1); io.unobserve(e.target); } }), { rootMargin: '300px' });
+    document.querySelectorAll('.tmb-mini').forEach(el => io.observe(el));
+  } else data.stages.forEach((_, i) => mini(i));
   const W = 640, H = 120, P = 26;
   const yMin = 900, yMax = 2700;
   data.stages.forEach((st, i) => {
