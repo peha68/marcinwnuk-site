@@ -32,6 +32,8 @@
   .tmb-stat { font: 600 .9rem/1.4 var(--sans); color: var(--rock); margin: 0 0 .6rem !important; }
   .tmb-prof svg { display: block; width: 100%; height: auto; margin: 0 0 .9rem; }
   .tmb-dl a { font: 600 .95rem/1 var(--sans); }
+  .tmb-warn { font: 400 .95rem/1.55 var(--sans); background: #FFF4EC; border-left: 3px solid var(--signal); padding: .6rem .9rem; border-radius: 0 6px 6px 0; }
+  .leaflet-control-layers { font: 400 12px/1.4 var(--sans); }
 </style>
 </head>
 <body class="pg-art">
@@ -63,7 +65,7 @@
 
 <h2>Mapa etapów</h2>
 <div id="map" class="tmb-map" role="img" aria-label="Mapa trasy Tour du Mont Blanc podzielonej na 11 etapów"></div>
-<p class="tmb-cap">Kliknij odcinek na mapie albo wiersz w tabeli, żeby zobaczyć etap. Kolejne etapy są na przemian pomarańczowe i niebieskie, numery to noclegi. Trasa: główny szlak TMB z OpenStreetMap, mapa © OpenStreetMap, SRTM, styl OpenTopoMap (CC-BY-SA).</p>
+<p class="tmb-cap">Kliknij odcinek na mapie albo wiersz w tabeli, żeby zobaczyć etap. Kolejne etapy są na przemian pomarańczowe i niebieskie, numery to noclegi, fioletowe przerywane linie to warianty. W rogu mapy można włączyć punkty z wodą pitną, sklepami i bankomatami (z OpenStreetMap, mogą być niepełne). Trasa: główny szlak TMB z OpenStreetMap, mapa © OpenStreetMap, SRTM, styl OpenTopoMap (CC-BY-SA).</p>
 
 <h2>Trasa i noclegi</h2>
 <p>Dystanse i przewyższenia są policzone po głównym szlaku TMB z OpenStreetMap, z wysokościami z modelu terenu SRTM 30 m, więc mogą się różnić od zegarka o kilka procent. Ceny dotyczą jednej osoby w sali wieloosobowej z kolacją i śniadaniem. <span class="tmb-ok">✓</span> to cennik na 2026, <span class="tmb-q">?</span> to cena niepewna, do potwierdzenia w schronisku.</p>
@@ -92,6 +94,7 @@
 <div class="tmb-prof"></div>
 <p>Z Les Houches (ok. 1000 m) podejście na Col de Voza (1653 m). Pierwsze widoki na lodowiec Bionnassay, potem zejście przez Bionnassay i Champel do Les Contamines. Dalej doliną do sanktuarium Notre-Dame de la Gorge i starą rzymską drogą stromo do Nant Borrant.</p>
 <p>Najdłuższy dzień trasy. Podejście z Les Houches można skrócić kolejką Bellevue. W Les Contamines są sklepy, ostatnie duże zakupy przed Courmayeur. Wariant przez Col de Tricot (most wiszący pod lodowcem Bionnassay) jest trudniejszy i dłuższy.</p>
+<p class="tmb-warn">Uwaga: dzień długi i w dużej części w lesie i na łąkach, w Les Contamines i niżej kleszcze. Na wariancie przez Col de Tricot strome zejście do Miage.</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-01.gpx" download>Pobierz ślad GPX dnia 1</a></p>
 </section>
 <section class="tmb-day" id="dzien-2" data-s="2">
@@ -100,6 +103,7 @@
 <div class="tmb-prof"></div>
 <p>Przez Chalet de la Balme i Plan des Dames na Col du Bonhomme (2329 m), potem trawersem na Col de la Croix du Bonhomme (2433 m) ze schroniskiem. Stamtąd długie zejście do Les Chapieux (ok. 1550 m).</p>
 <p>Pierwszy wysoki dzień. W czerwcu pod przełęczami zwykle leżą płaty śniegu. Wariant przez Col des Fours (2665 m) jest wyżej i przy śniegu lepiej go odpuścić. W Les Chapieux jest pole biwakowe.</p>
+<p class="tmb-warn">Uwaga: przełęcze Bonhomme są wysoko i otwarte, popołudniowe burze, w czerwcu płaty śniegu (raczki). Na halach Beaufortain i w dolinie Chapieux pasą się stada z psami pasterskimi (patous): omijać szerokim łukiem, nie podchodzić, iść spokojnie, nie machać kijami.</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-02.gpx" download>Pobierz ślad GPX dnia 2</a></p>
 </section>
 <section class="tmb-day" id="dzien-3" data-s="3">
@@ -108,6 +112,7 @@
 <div class="tmb-prof"></div>
 <p>Asfaltową drogą do Ville des Glaciers (latem jeździ tu autobus), przez Refuge des Mottets na Col de la Seigne (2516 m). Na przełęczy granica z Włochami i pierwszy widok na południową stronę Mont Blanc. Zejście do Val Veny, nad Lac Combal i krótkie podejście do Elisabetty pod lodowcem Lée Blanche.</p>
 <p>Na Col de la Seigne śnieg trzyma się w czerwcu długo. Wariant przez Pyramides Calcaires jest trudniejszy, tylko przy dobrej pogodzie. Elisabetta to jedyne schronisko z tabeli bez potwierdzonego cennika i sezonu.</p>
+<p class="tmb-warn">Uwaga: Col de la Seigne odsłonięta, przy złej pogodzie mocny wiatr i burze. Pod przełęczą pastwiska z krowami i psami pasterskimi.</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-03.gpx" download>Pobierz ślad GPX dnia 3</a></p>
 </section>
 <section class="tmb-day" id="dzien-4" data-s="4">
@@ -116,6 +121,7 @@
 <div class="tmb-prof"></div>
 <p>Doliną obok Lac Combal, potem podejście przez Arp Vieille na grzbiet Mont Favre (ok. 2400 m). Długi balkon z widokiem na lodowiec Miage i ścianę Mont Blanc od strony włoskiej, potem zejście nad Lac Chécrouit do Maison Vieille.</p>
 <p>Krótki dzień z najpiękniejszymi widokami we Włoszech. Przy złej pogodzie można zejść niżej, doliną Val Veny. Z Maison Vieille do Courmayeur jeździ kolejka z Dolonne.</p>
+<p class="tmb-warn">Uwaga: grzbiet Mont Favre bez osłony, przy burzy schodzić niżej doliną Val Veny.</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-04.gpx" download>Pobierz ślad GPX dnia 4</a></p>
 </section>
 <section class="tmb-day" id="dzien-5" data-s="5">
@@ -124,6 +130,7 @@
 <div class="tmb-prof"></div>
 <p>Strome zejście do Dolonne i Courmayeur (ok. 1200 m), potem jeszcze bardziej strome podejście do Rifugio Bertone (1989 m). Dalej balkonem nad Val Ferret, z widokiem na Grandes Jorasses, do Rifugio Bonatti.</p>
 <p>W Courmayeur sklepy, bankomat i apteka. Przy dobrej pogodzie można iść wyżej, przez Mont de la Saxe i Tête Bernarda (ok. 2500 m). Bonatti jest najtrudniejsze do zarezerwowania.</p>
+<p class="tmb-warn">Uwaga: podejście z Courmayeur do Bertone jest strome i nasłonecznione: wyjść wcześnie, zabrać dużo wody. Na wariancie przez Tête Bernarda nie ma gdzie się schować przed burzą.</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-05.gpx" download>Pobierz ślad GPX dnia 5</a></p>
 </section>
 <section class="tmb-day" id="dzien-6" data-s="6">
@@ -132,6 +139,7 @@
 <div class="tmb-prof"></div>
 <p>Zejście do Arnouvaz (ok. 1770 m), podejście przez Rifugio Elena na Grand Col Ferret (2537 m), najwyższy punkt głównej trasy i granicę ze Szwajcarią. Potem długie zejście przez La Peule i wioskę Ferret do La Fouly.</p>
 <p>W czerwcu po szwajcarskiej stronie przełęczy może leżeć śnieg. Z Arnouvaz i z Ferret kursują autobusy, gdyby trzeba było skrócić dzień. W La Fouly jest sklep i kemping.</p>
+<p class="tmb-warn">Uwaga: Grand Col Ferret to najwyższy punkt trasy, w czerwcu śnieg po północnej stronie. W szwajcarskim Val Ferret pastwiska z krowami: nie wchodzić między krowy a cielęta.</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-06.gpx" download>Pobierz ślad GPX dnia 6</a></p>
 </section>
 <section class="tmb-day" id="dzien-7" data-s="7">
@@ -140,6 +148,7 @@
 <div class="tmb-prof"></div>
 <p>Najłatwiejszy dzień. Wzdłuż rzeki Drance przez Praz-de-Fort i Issert (ok. 1050 m), potem lasem do jeziora w Champex (ok. 1470 m). Do Relais d'Arpette jeszcze ok. 1,4 km w górę doliny Arpette.</p>
 <p>Dobry dzień na odpoczynek, pranie i zakupy w Champex (sklep, bankomat). Autobusy jeżdżą z La Fouly i z Champex do Orsières.</p>
+<p class="tmb-warn">Uwaga: odcinek doliną bywa gorący, a podejście do Champex prowadzi lasem (kleszcze).</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-07.gpx" download>Pobierz ślad GPX dnia 7</a></p>
 </section>
 <section class="tmb-day" id="dzien-8" data-s="8">
@@ -148,6 +157,7 @@
 <div class="tmb-prof"></div>
 <p>Wariant główny: przez Plan de l'Au na halę Bovine (ok. 2000 m) z widokiem na dolinę Rodanu i Martigny, zejście na Col de la Forclaz (1526 m) i do Trient (ok. 1300 m).</p>
 <p>Wariant przez Fenêtre d'Arpette (2665 m) prowadzi stromym rumowiskiem, z widokiem na lodowiec Trient. Tylko przy dobrej pogodzie i bez śniegu, w czerwcu często odpada. Na Col de la Forclaz jest hotel i przystanek autobusu do Martigny.</p>
+<p class="tmb-warn">Uwaga: na Bovine pastwiska z krowami. Wariant przez Fenêtre d'Arpette tylko przy dobrej pogodzie i bez śniegu, rumowisko jest niebezpieczne na mokro.</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-08.gpx" download>Pobierz ślad GPX dnia 8</a></p>
 </section>
 <section class="tmb-day" id="dzien-9" data-s="9">
@@ -156,6 +166,7 @@
 <div class="tmb-prof"></div>
 <p>Podejście przez Les Tseppes albo przez Les Grands na Col de Balme (2191 m). Na przełęczy granica francuska i widok w głąb doliny Chamonix na cały masyw. Zejście do Le Tour albo grzbietem Aiguillette des Posettes do Tré-le-Champ.</p>
 <p>Ostatni duży podjazd z Szwajcarii. W Argentière, niedaleko Tré-le-Champ, są sklepy i kolej do Chamonix.</p>
+<p class="tmb-warn">Uwaga: Col de Balme odsłonięta, przy burzy zejść wariantem przez Le Tour albo przez Vallorcine.</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-09.gpx" download>Pobierz ślad GPX dnia 9</a></p>
 </section>
 <section class="tmb-day" id="dzien-10" data-s="10">
@@ -164,6 +175,7 @@
 <div class="tmb-prof"></div>
 <p>Krótki, stromy dzień. Przez Aiguillette d'Argentière, drabinkami i metalowymi stopniami na Tête aux Vents (ok. 2130 m), dalej przez jeziora Chéserys do Lac Blanc (2352 m). Najbardziej znany widok na Mont Blanc z całej trasy.</p>
 <p>Drabinki są eksponowane, ale nie wymagają sprzętu. Kto ich nie chce, może iść przez Col des Montets. Wolne popołudnie nad jeziorem, o zachodzie i świcie widok jest najlepszy.</p>
+<p class="tmb-warn">Uwaga: drabinki i metalowe stopnie są eksponowane i śliskie po deszczu, przy burzy nie wchodzić (metal). Lac Blanc bywa zatłoczone w ciągu dnia.</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-10.gpx" download>Pobierz ślad GPX dnia 10</a></p>
 </section>
 <section class="tmb-day" id="dzien-11" data-s="11">
@@ -172,8 +184,15 @@
 <div class="tmb-prof"></div>
 <p>Zejście do La Flégère (ok. 1880 m), trawers do Planpraz i podejście na Col du Brévent i Le Brévent (2525 m) z widokiem na Mont Blanc wprost przez dolinę. Potem bardzo długie zejście przez Bellachat do Les Houches.</p>
 <p>Ok. 2000 m w dół w jednym dniu, mocno na kolana. Kolejki z La Flégère i z Brévent skracają dzień, gdyby pogoda albo nogi odmówiły.</p>
+<p class="tmb-warn">Uwaga: ok. 2000 m zejścia, kije i odpoczynki dla kolan. Na Brévent odsłonięty grzbiet, przy burzy zjechać kolejką z La Flégère albo Planpraz.</p>
 <p class="tmb-dl"><a href="gpx/tmb-dzien-11.gpx" download>Pobierz ślad GPX dnia 11</a></p>
 </section>
+
+<h3>Warianty</h3>
+<p>Oficjalne warianty TMB z OpenStreetMap. Liczby dotyczą samego odcinka wariantu, nie całego dnia.</p>
+<div class="tbl tmb-tbl"><table>
+<thead><tr><th>Dzień</th><th>Wariant</th><th>km</th><th>W górę / w dół</th><th>Najwyżej</th><th></th></tr></thead>
+<tbody><tr><td>1</td><td class="w">Col de Tricot: zamiast Col de Voza i Bionnassay: przez most wiszący pod lodowcem Bionnassay i Col de Tricot (2120 m), stromo w górę i w dół</td><td>13,4</td><td class="n">680 / 1190 m</td><td class="n">2110 m</td><td><a href="gpx/tmb-wariant-col-de-tricot.gpx" download>GPX</a></td></tr><tr><td>2</td><td class="w">Col des Fours: z Croix du Bonhomme przez Col des Fours (2665 m) prosto do Ville des Glaciers, skraca dzień 2 i 3, przy śniegu odradzany</td><td>6,6</td><td class="n">150 / 840 m</td><td class="n">2650 m</td><td><a href="gpx/tmb-wariant-col-des-fours.gpx" download>GPX</a></td></tr><tr><td>5</td><td class="w">Tête Bernarda i Mont de la Saxe: wyżej niż szlak główny, z Bertone grzbietem Mont de la Saxe przez Tête Bernarda (ok, 2530 m) i Col Sapin do Bonattiego, tylko przy dobrej pogodzie</td><td>10,0</td><td class="n">760 / 760 m</td><td class="n">2554 m</td><td><a href="gpx/tmb-wariant-tete-bernarda-i-mont-de-la-saxe.gpx" download>GPX</a></td></tr><tr><td>8</td><td class="w">Fenêtre d'Arpette: z Champex przez Fenêtre d'Arpette (2665 m) do Trient, strome rumowisko, tylko przy dobrej pogodzie i bez śniegu</td><td>10,0</td><td class="n">1100 / 1020 m</td><td class="n">2628 m</td><td><a href="gpx/tmb-wariant-fenetre-d-arpette.gpx" download>GPX</a></td></tr><tr><td>9</td><td class="w">Les Grands: z Trient przez dawne schronisko Les Grands na Col de Balme, wysoko nad lodowcem Trient, miejscami eksponowane</td><td>9,1</td><td class="n">740 / 90 m</td><td class="n">2208 m</td><td><a href="gpx/tmb-wariant-les-grands.gpx" download>GPX</a></td></tr><tr><td>9</td><td class="w">Le Tour: z Col de Balme zejście przez Le Tour do Tré-le-Champ, łatwiejsze niż grzbietem</td><td>6,2</td><td class="n">30 / 830 m</td><td class="n">2198 m</td><td><a href="gpx/tmb-wariant-le-tour.gpx" download>GPX</a></td></tr><tr><td>9</td><td class="w">Vallorcine: z Trient przez Vallorcine i Col des Montets do Tré-le-Champ, bez Col de Balme</td><td>14,3</td><td class="n">950 / 810 m</td><td class="n">2066 m</td><td><a href="gpx/tmb-wariant-vallorcine.gpx" download>GPX</a></td></tr></tbody></table></div>
 
 <h2>Szacunkowy koszt przejścia</h2>
 <p>Bez dojazdu do Les Houches i z powrotem, ten policzymy osobno. Kwoty na jedną osobę, kurs ok. 1 CHF = 1,07 €.</p>
@@ -189,6 +208,19 @@
 <tr><td>Razem</td><td>ok. 1100 €</td><td>realnie 1000–1200 €, ok. 4300–5200 zł</td></tr>
 </tbody></table></div>
 <p>Poza tym rachunkiem: nocleg przed startem w Les Houches, ewentualne wyciągi skracające podejścia, sprzęt. W schroniskach obowiązkowa jest wkładka do śpiwora (prześcieradło).</p>
+
+<h2>Życie w schronisku</h2>
+<ul>
+<li>Przyjście zwykle po 15:00, wcześniej nie zawsze można się zameldować. Jeśli się spóźnisz albo rezygnujesz, trzeba zadzwonić, bo miejsce może przepaść.</li>
+<li>Buty trekkingowe zostają przy wejściu (półka lub suszarnia), w środku klapki, często są na miejscu. Kije też zostają przy wejściu.</li>
+<li>Kolacja o stałej porze, zwykle ok. 19:00, wspólna, jedno menu. Diety (wegetariańską, bez glutenu) zgłasza się przy rezerwacji.</li>
+<li>Śniadanie wcześnie, zwykle 6:30–7:30, skromne: chleb, masło, dżem, kawa, herbata.</li>
+<li>Pakiet na drogę (pique-nique) zamawia się wieczorem, płaci osobno.</li>
+<li>Sale wieloosobowe: obowiązkowa wkładka do śpiwora, koce są na miejscu. Zatyczki do uszu i czołówka bardzo się przydają, cisza nocna ok. 22:00.</li>
+<li>Prysznic bywa płatny i krótki (żetony), woda ciepła nie zawsze.</li>
+<li>Płatność przy wyjeździe albo wieczorem, często tylko gotówką.</li>
+<li>Ładowanie telefonu: gniazdek jest mało, powerbank to podstawa.</li>
+</ul>
 
 <h2>Wariant z namiotem</h2>
 <p>Namiot obniża koszt, ale TMB to nie jest trasa na dziki biwak. Każdy kraj, a we Francji każda gmina, ma inne zasady. Poniżej stan według zestawienia La Chamoniarde (2025) i doniesień z jesieni 2026. Przed wyjazdem trzeba to sprawdzić jeszcze raz.</p>
@@ -305,6 +337,17 @@
 </tbody></table></div>
 <p>Propozycja: pierwsza połowa września, start ok. 1–5 września. Mniej tłoku, czyste przełęcze i łatwiejsze rezerwacje (poza Bonattim i Lac Blanc). Przy noclegach w namiocie chłodniejsze noce to niewielka niedogodność. Czerwiec wygrywa długością dnia i jeszcze mniejszym ruchem.</p>
 <p>Jeśli zostaje czerwiec: na początku miesiąca na wysokich przełęczach zwykle leży śnieg, a część schronisk otwiera się dopiero około połowy miesiąca, dlatego wtedy tylko druga połowa czerwca. Przy śniegu na Col des Fours i Fenêtre d'Arpette są łatwiejsze warianty obejścia. Daty otwarcia każdego schroniska na 2027 r. trzeba sprawdzić przed rezerwacją, dla września także daty zamknięcia.</p>
+
+<h3>Temperatury</h3>
+<p>Średnie dla Chamonix (ok. 1040 m) według biura turystycznego Chamonix. Wyżej szacunek: ok. 0,65 °C mniej na każde 100 m.</p>
+<div class="tbl"><table>
+<thead><tr><th>Wysokość</th><th>Czerwiec: dzień / noc</th><th>Wrzesień: dzień / noc</th></tr></thead>
+<tbody>
+<tr><td>doliny (ok. 1000–1200 m)</td><td>20–24 / 7–9 °C</td><td>18–22 / 6–8 °C, pod koniec miesiąca chłodniej</td></tr>
+<tr><td>schroniska (ok. 2000 m)</td><td>ok. 14–18 / 1–3 °C</td><td>ok. 12–16 / 0–2 °C</td></tr>
+<tr><td>przełęcze (ok. 2500 m)</td><td>ok. 10–14 / około 0 °C</td><td>ok. 8–12 / poniżej 0 °C</td></tr>
+</tbody></table></div>
+<p>Na przełęczach wiatr sprawia, że jest dużo zimniej, niż pokazuje termometr. W namiocie na ok. 2000 m noce bywają w okolicy zera, więc śpiwór z komfortem ok. 0 °C to minimum, szczególnie we wrześniu.</p>
 
 <h2>Pieniądze i telefon</h2>
 <ul>
@@ -450,6 +493,14 @@
     L.marker(h.ll, { icon, title: h.name }).addTo(map).bindTooltip(i ? 'Nocleg ' + i + ': ' + h.name : 'Start i meta: Les Houches');
   });
   const all = L.featureGroup(lines); map.fitBounds(all.getBounds(), { padding: [20, 20] });
+  const vLayer = L.layerGroup(data.variants.map(v => L.polyline(v.line, { color: '#7C3AED', weight: 3.5, opacity: .9, dashArray: '6 6' })
+    .bindPopup('<b>Wariant: ' + v.name + '</b> (dzień ' + v.day + ')<br>' + v.km.toLocaleString('pl-PL') + ' km, w górę ' + v.up + ' m, w dół ' + v.dn + ' m, najwyżej ' + v.max + ' m<br><a href="' + v.gpx + '" download>Pobierz GPX</a>'))).addTo(map);
+  const POI = { water: ['Woda pitna', '#0EA5E9'], shop: ['Sklep', '#16A34A'], atm: ['Bankomat', '#111827'] };
+  const pl = {};
+  for (const k in POI) pl[k] = L.layerGroup(data.poi.filter(x => x.t === k).map(x => L.circleMarker(x.ll, { radius: 5, color: '#fff', weight: 1.5, fillColor: POI[k][1], fillOpacity: 1 })
+    .bindTooltip(POI[k][0] + (x.n ? ': ' + x.n : '') + ', dzień ' + x.day)));
+  pl.shop.addTo(map); pl.atm.addTo(map);
+  L.control.layers(null, { 'Warianty (fioletowe)': vLayer, 'Woda pitna (niebieskie)': pl.water, 'Sklepy (zielone)': pl.shop, 'Bankomaty (czarne)': pl.atm }, { collapsed: innerWidth < 600 }).addTo(map);
   rows.forEach((r, i) => r.addEventListener('click', () => { pick(i, true); document.getElementById('map').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }));
   map.on('popupclose', () => pick(null));
   const W = 640, H = 120, P = 26;
