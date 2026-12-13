@@ -31,3 +31,8 @@
 .tmb-card h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
 .tmb-card p { margin: 0 0 .5rem; font: 400 .95rem/1.5 var(--sans); }
 .tmb-card a.go { font: 600 .95rem/1 var(--sans); }
+.tmb-gear tr.sec th{padding-top:1.4em;font-size:.95em;text-align:left;border-bottom:1px solid currentColor}
+.tmb-gear small{opacity:.75;font-weight:400}
+.tmb-gear input[type=checkbox]{width:1.15em;height:1.15em;accent-color:#15803D}
+.tmb-gear td:first-child{width:2.5em;text-align:center}
+.tmb-gear td:nth-child(4){min-width:7.5em}.tmb-gear td:nth-child(3){white-space:nowrap}
