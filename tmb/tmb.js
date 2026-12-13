@@ -2,14 +2,13 @@
 (async function () {
   const box = document.getElementById('map'); if (!box) return;
   const src = new URL(box.dataset.json, location.href);
-  const tent = box.dataset.kind === 'namiot';
   const tiles = m => L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM, <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }).addTo(m);
   const map = L.map('map', { scrollWheelZoom: false }); tiles(map);
   const data = await (await fetch(src)).json();
   const rows = [...document.querySelectorAll('.tmb-tbl.etapy tbody tr')];
   const lines = [];
-  const pinCls = i => i ? (tent ? ' tent' : '') : ' home';
+  const pinCls = i => i ? (data.huts[i].tent ? ' tent' : '') : ' home';
   const info = i => { const c = rows[i].cells; return '<b>Dzień ' + (i + 1) + '</b><br>' + c[1].textContent + '<br>' + c[2].textContent + ' km, w górę / w dół ' + c[3].textContent + ', ok. ' + c[4].textContent + (i < 10 ? '<br>Nocleg: ' + c[5].textContent : '') + '<br><a href="#dzien-' + (i + 1) + '">Opis dnia</a>'; };
   function pick(i, zoom) {
     lines.forEach((l, k) => l.setStyle({ weight: k === i ? 7 : 4, opacity: i === null || k === i ? .95 : .45 }));
