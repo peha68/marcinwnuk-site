@@ -11,32 +11,7 @@
 <link rel="preload" href="/assets/fonts/SourceSerif4-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-  .tmb-tbl table { font-size: .85rem; }
-  .art-wrap, .art-body { min-width: 0; }
-  .tbl { max-width: 100%; }
-  .tmb-tbl td.n { white-space: nowrap; }
-  .tmb-tbl td.w { min-width: 9rem; }
-  .tmb-ok { color: #2E7D4F; font-weight: 600; }
-  .tmb-q { color: #C4481A; font-weight: 600; }
-  .tmb-map { height: 520px; margin: .5rem 0 .8rem; border-radius: 6px; overflow: hidden; background: #E7EBE8; }
-  @media (max-width: 760px) { .tmb-map { height: 420px; margin-inline: calc(-1 * var(--gutter)); border-radius: 0; } }
-  .tmb-pin { width: 24px; height: 24px; border-radius: 50%; background: #0F1419; color: #F3F5F2; border: 2px solid #F3F5F2;
-    font: 700 12px/20px Inter, system-ui, sans-serif; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
-  .tmb-pin.home { background: #FF6B2C; }
-  .tmb-cap { font: 400 .85rem/1.45 var(--sans); color: var(--rock); }
-  .tmb-tbl tbody tr { cursor: pointer; }
-  .tmb-tbl tbody tr.on td { background: #FFE3D6; }
-  .tmb-day { margin: 0 0 2.2rem; padding-top: .4rem; border-top: 1px solid var(--line-l); }
-  .tmb-day h3 { font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.2; margin: 1rem 0 .3rem; }
-  .tmb-stat { font: 600 .9rem/1.4 var(--sans); color: var(--rock); margin: 0 0 .6rem !important; }
-  .tmb-prof svg { display: block; width: 100%; height: auto; margin: 0 0 .9rem; }
-  .tmb-dl a { font: 600 .95rem/1 var(--sans); }
-  .tmb-warn { font: 400 .95rem/1.55 var(--sans); background: #FFF4EC; border-left: 3px solid var(--signal); padding: .6rem .9rem; border-radius: 0 6px 6px 0; }
-  .leaflet-control-layers { font: 400 12px/1.4 var(--sans); }
-  .tmb-mini { height: 280px; margin: .2rem 0 .9rem; border-radius: 6px; overflow: hidden; background: #E7EBE8; }
-  @media (max-width: 760px) { .tmb-mini { height: 240px; } }
-</style>
+<link rel="stylesheet" href="tmb.css?v=1">
 </head>
 <body class="pg-art">
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -49,297 +24,42 @@
     <div class="art-hin">
       <p class="crumb">Plan wyprawy</p>
       <h1>Tour du Mont Blanc 2027</h1>
-      <p class="art-lead">Wszystko, co ustaliliśmy o TMB w jednym miejscu: trasa dzień po dniu, noclegi, ceny, rezerwacje i lista spraw do załatwienia.</p>
+      <p class="art-lead">Wszystko, co ustaliliśmy o TMB: dwa warianty noclegów, termin, przygotowania, sprzęt i lista spraw do załatwienia.</p>
       <p class="art-by">Stan na 13 grudnia 2026. Strona robocza, będzie uzupełniana.</p>
     </div>
   </div>
 </header>
 <div class="wrap art-wrap">
   <article class="art-body">
+<nav class="tmb-nav" aria-label="Części planu"><a href="/tmb/" aria-current="page">Plan i sprawy wspólne</a><a href="/tmb/schroniska/">Wariant ze schroniskami</a><a href="/tmb/namiot/">Wariant z namiotem</a></nav>
 <div class="art-key"><p class="art-key-h">W skrócie</p><ul>
-<li>Start i meta: Les Houches. Kierunek klasyczny, przeciwnie do ruchu wskazówek zegara.</li>
-<li>11 dni marszu, 10 noclegów. Ok. 171 km i ok. 9500 m w górę.</li>
+<li>Start i meta: Les Houches. Kierunek klasyczny, przeciwnie do ruchu wskazówek zegara. 11 dni marszu, 10 noclegów.</li>
+<li>Dwa warianty noclegów: schroniska (ok. 1100 € na osobę) albo namiot na kempingach i polach biwakowych (ok. 550 €). Do decyzji.</li>
 <li>Termin: druga połowa czerwca albo pierwsza połowa września 2027, do decyzji.</li>
-<li>Noclegi: schroniska z kolacją i śniadaniem, namiot tylko awaryjnie.</li>
-<li>Koszt przejścia bez dojazdu: ok. 1100 € na osobę, z tego noclegi ok. 750 €.</li>
-<li>Rezerwacje na 2027 są otwarte od 15 października 2026.</li>
+<li>Rezerwacje schronisk na 2027 są otwarte od 15 października 2026. Od 1 czerwca 2027 r. wejście do Lac Blanc tylko po rezerwacji.</li>
 </ul></div>
 
-<h2>Mapa etapów</h2>
-<div id="map" class="tmb-map" role="img" aria-label="Mapa trasy Tour du Mont Blanc podzielonej na 11 etapów"></div>
-<p class="tmb-cap">Kliknij odcinek na mapie albo wiersz w tabeli, żeby zobaczyć etap. Kolejne etapy są na przemian pomarańczowe i niebieskie, numery to noclegi, fioletowe przerywane linie to warianty. W rogu mapy można włączyć punkty z wodą pitną, sklepami i bankomatami (z OpenStreetMap, mogą być niepełne). Trasa: główny szlak TMB z OpenStreetMap, mapa © OpenStreetMap, SRTM, styl OpenTopoMap (CC-BY-SA).</p>
-
-<h2>Trasa i noclegi</h2>
-<p>Dystanse i przewyższenia są policzone po głównym szlaku TMB z OpenStreetMap, z wysokościami z modelu terenu SRTM 30 m, więc mogą się różnić od zegarka o kilka procent. Ceny dotyczą jednej osoby w sali wieloosobowej z kolacją i śniadaniem. <span class="tmb-ok">✓</span> to cennik na 2026, <span class="tmb-q">?</span> to cena niepewna, do potwierdzenia w schronisku.</p>
-<div class="tbl tmb-tbl"><table>
-<thead><tr><th>Dzień</th><th>Odcinek</th><th>km</th><th>W górę / w dół</th><th>Czas</th><th>Nocleg</th><th>Cena</th></tr></thead>
-<tbody>
-<tr data-s="1"><td>1</td><td class="w">Les Houches → Les Contamines → Nant Borrant (Col de Voza)</td><td>22</td><td class="n">1220 / 780 m</td><td class="n">8 h 30</td><td class="w">Refuge de Nant Borrant</td><td class="n">62 € <span class="tmb-ok">✓</span></td></tr>
-<tr data-s="2"><td>2</td><td class="w">Nant Borrant → Les Chapieux (Col du Bonhomme, Croix du Bonhomme)</td><td>14</td><td class="n">1000 / 940 m</td><td class="n">7 h</td><td class="w">Auberge de la Nova</td><td class="n">72 € <span class="tmb-ok">✓</span></td></tr>
-<tr data-s="3"><td>3</td><td class="w">Les Chapieux → Rifugio Elisabetta (Col de la Seigne, granica z Włochami)</td><td>14</td><td class="n">980 / 380 m</td><td class="n">5 h 45</td><td class="w">Rifugio Elisabetta Soldini</td><td class="n">58 € <span class="tmb-q">?</span></td></tr>
-<tr data-s="4"><td>4</td><td class="w">Elisabetta → Maison Vieille (nad Courmayeur)</td><td>10</td><td class="n">450 / 630 m</td><td class="n">4 h</td><td class="w">Rifugio Maison Vieille</td><td class="n">80 € <span class="tmb-q">?</span></td></tr>
-<tr data-s="5"><td>5</td><td class="w">Maison Vieille → Courmayeur → Rifugio Bonatti</td><td>18</td><td class="n">1030 / 960 m</td><td class="n">7 h 30</td><td class="w">Rifugio Walter Bonatti</td><td class="n">74 € <span class="tmb-ok">✓</span></td></tr>
-<tr data-s="6"><td>6</td><td class="w">Bonatti → La Fouly (Grand Col Ferret, granica ze Szwajcarią)</td><td>18</td><td class="n">810 / 1160 m</td><td class="n">7 h 15</td><td class="w">Gîte de la Léchère</td><td class="n">75 CHF <span class="tmb-ok">✓</span></td></tr>
-<tr data-s="7"><td>7</td><td class="w">La Fouly → Champex, z dojściem do Relais d'Arpette (ok. 1,4 km)</td><td>20</td><td class="n">640 / 700 m</td><td class="n">6 h 45</td><td class="w">Relais d'Arpette</td><td class="n">80–85 CHF <span class="tmb-q">?</span></td></tr>
-<tr data-s="8"><td>8</td><td class="w">Champex → Trient przez Bovine (wariant przez Fenêtre d'Arpette trudniejszy)</td><td>16</td><td class="n">690 / 1010 m</td><td class="n">6 h 15</td><td class="w">Auberge Mont-Blanc</td><td class="n">70 CHF <span class="tmb-ok">✓</span></td></tr>
-<tr data-s="9"><td>9</td><td class="w">Trient → Tré-le-Champ (Col de Balme, powrót do Francji)</td><td>14</td><td class="n">1070 / 940 m</td><td class="n">7 h 15</td><td class="w">Auberge La Boërne</td><td class="n">60–72 € <span class="tmb-q">?</span></td></tr>
-<tr data-s="10"><td>10</td><td class="w">Tré-le-Champ → Lac Blanc (Tête aux Vents, drabinki)</td><td>5</td><td class="n">910 / 0 m</td><td class="n">3 h 30</td><td class="w">Refuge du Lac Blanc</td><td class="n">90 € <span class="tmb-ok">✓</span></td></tr>
-<tr data-s="11"><td>11</td><td class="w">Lac Blanc → La Flégère → Brévent → Les Houches</td><td>21</td><td class="n">670 / 2020 m</td><td class="n">8 h 45</td><td class="w">koniec trasy</td><td class="n"></td></tr>
-</tbody></table></div>
-<p>Czas to sam marsz bez przerw, liczony standardową metodą (DIN 33466: 4 km/h w poziomie, 300 m/h w górę, 500 m/h w dół). Z postojami trzeba doliczyć 1–2 godziny. Najdłuższe są dni 1 (22 km) i 11 (21 km). Zamiast w Nant Borrant można spać w Les Contamines, wtedy dzień 1 ma ok. 17 km, a dzień 2 wydłuża się o ok. 5 km. Najwięcej podejść mają dni 1, 9, 5 i 2, najdłuższe zejście dzień 11 (ok. 2000 m w dół).</p>
-
-<h2>Etapy dzień po dniu</h2>
-<p>Opisy na podstawie ogólnodostępnych przewodników po TMB, do sprawdzenia z aktualną mapą. Ślady GPX biegną głównym szlakiem z OpenStreetMap, z dojściami do noclegów. Da się je wgrać do zegarka jako trasy (Garmin Connect: Trening i planowanie, Trasy, Importuj). Cała pętla w jednym pliku: <a href="gpx/tmb-calosc.gpx" download>tmb-calosc.gpx</a>.</p>
-<section class="tmb-day" id="dzien-1" data-s="1">
-<h3>Dzień 1: Les Houches → Les Contamines → Nant Borrant</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-1" role="img" aria-label="Mapa dnia 1"></div>
-<div class="tmb-prof"></div>
-<p>Z Les Houches (ok. 1000 m) podejście na Col de Voza (1653 m). Pierwsze widoki na lodowiec Bionnassay, potem zejście przez Bionnassay i Champel do Les Contamines. Dalej doliną do sanktuarium Notre-Dame de la Gorge i starą rzymską drogą stromo do Nant Borrant.</p>
-<p>Najdłuższy dzień trasy. Podejście z Les Houches można skrócić kolejką Bellevue. W Les Contamines są sklepy, ostatnie duże zakupy przed Courmayeur. Wariant przez Col de Tricot (most wiszący pod lodowcem Bionnassay) jest trudniejszy i dłuższy.</p>
-<p class="tmb-warn">Uwaga: dzień długi i w dużej części w lesie i na łąkach, w Les Contamines i niżej kleszcze. Na wariancie przez Col de Tricot strome zejście do Miage.</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-01.gpx" download>Pobierz ślad GPX dnia 1</a></p>
-</section>
-<section class="tmb-day" id="dzien-2" data-s="2">
-<h3>Dzień 2: Nant Borrant → Les Chapieux</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-2" role="img" aria-label="Mapa dnia 2"></div>
-<div class="tmb-prof"></div>
-<p>Przez Chalet de la Balme i Plan des Dames na Col du Bonhomme (2329 m), potem trawersem na Col de la Croix du Bonhomme (2433 m). Schronisko na przełęczy jest zamknięte z powodu remontu od 17 sierpnia 2026 r., otwarcie zapowiadane na 2029 r., więc w 2027 r. nie ma tam noclegów. Stąd długie zejście do Les Chapieux (ok. 1550 m).</p>
-<p>Pierwszy wysoki dzień. W czerwcu pod przełęczami zwykle leżą płaty śniegu. Wariant przez Col des Fours (2665 m) jest wyżej i przy śniegu lepiej go odpuścić. W Les Chapieux jest pole biwakowe.</p>
-<p class="tmb-warn">Uwaga: przełęcze Bonhomme są wysoko i otwarte, popołudniowe burze, w czerwcu płaty śniegu (raczki). Na halach Beaufortain i w dolinie Chapieux pasą się stada z psami pasterskimi (patous): omijać szerokim łukiem, nie podchodzić, iść spokojnie, nie machać kijami.</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-02.gpx" download>Pobierz ślad GPX dnia 2</a></p>
-</section>
-<section class="tmb-day" id="dzien-3" data-s="3">
-<h3>Dzień 3: Les Chapieux → Rifugio Elisabetta</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-3" role="img" aria-label="Mapa dnia 3"></div>
-<div class="tmb-prof"></div>
-<p>Asfaltową drogą do Ville des Glaciers (latem jeździ tu bus z Les Chapieux, w 2026 r. od 13 czerwca do 13 września, 5 €), przez Refuge des Mottets na Col de la Seigne (2516 m). Na przełęczy granica z Włochami i pierwszy widok na południową stronę Mont Blanc. Zejście do Val Veny, nad Lac Combal i krótkie podejście do Elisabetty pod lodowcem Lée Blanche.</p>
-<p>Na Col de la Seigne śnieg trzyma się w czerwcu długo. Wariant przez Pyramides Calcaires jest trudniejszy, tylko przy dobrej pogodzie. Elisabetta nie potwierdziła jeszcze sezonu 2026 ani 2027, na oficjalnej stronie wciąż jest cennik z 2024 r. Płatność tylko gotówką.</p>
-<p class="tmb-warn">Uwaga: Col de la Seigne odsłonięta, przy złej pogodzie mocny wiatr i burze. Pod przełęczą pastwiska z krowami i psami pasterskimi.</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-03.gpx" download>Pobierz ślad GPX dnia 3</a></p>
-</section>
-<section class="tmb-day" id="dzien-4" data-s="4">
-<h3>Dzień 4: Rifugio Elisabetta → Maison Vieille</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-4" role="img" aria-label="Mapa dnia 4"></div>
-<div class="tmb-prof"></div>
-<p>Doliną obok Lac Combal, potem podejście przez Arp Vieille na grzbiet Mont Favre (ok. 2400 m). Długi balkon z widokiem na lodowiec Miage i ścianę Mont Blanc od strony włoskiej, potem zejście nad Lac Chécrouit do Maison Vieille.</p>
-<p>Krótki dzień z najpiękniejszymi widokami we Włoszech. Przy złej pogodzie można zejść niżej, doliną Val Veny. Z Plan Chécrouit, ok. 45 min od Maison Vieille, do Dolonne pod Courmayeur zjeżdża kolejka gondolowa, ale w 2026 r. kursowała tylko od 27 czerwca do 30 sierpnia.</p>
-<p class="tmb-warn">Uwaga: grzbiet Mont Favre bez osłony, przy burzy schodzić niżej doliną Val Veny.</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-04.gpx" download>Pobierz ślad GPX dnia 4</a></p>
-</section>
-<section class="tmb-day" id="dzien-5" data-s="5">
-<h3>Dzień 5: Maison Vieille → Courmayeur → Rifugio Bonatti</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-5" role="img" aria-label="Mapa dnia 5"></div>
-<div class="tmb-prof"></div>
-<p>Strome zejście do Dolonne i Courmayeur (ok. 1200 m), potem jeszcze bardziej strome podejście do Rifugio Bertone (1989 m). Dalej balkonem nad Val Ferret, z widokiem na Grandes Jorasses, do Rifugio Bonatti.</p>
-<p>W Courmayeur sklepy, bankomat i apteka. Przy dobrej pogodzie można iść wyżej, przez Mont de la Saxe i Tête Bernarda (ok. 2500 m). Bonatti jest najtrudniejsze do zarezerwowania.</p>
-<p class="tmb-warn">Uwaga: podejście z Courmayeur do Bertone jest strome i nasłonecznione: wyjść wcześnie, zabrać dużo wody. Na wariancie przez Tête Bernarda nie ma gdzie się schować przed burzą.</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-05.gpx" download>Pobierz ślad GPX dnia 5</a></p>
-</section>
-<section class="tmb-day" id="dzien-6" data-s="6">
-<h3>Dzień 6: Rifugio Bonatti → La Fouly</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-6" role="img" aria-label="Mapa dnia 6"></div>
-<div class="tmb-prof"></div>
-<p>Zejście do Arnouvaz (ok. 1770 m), podejście przez Rifugio Elena na Grand Col Ferret (2537 m), najwyższy punkt głównej trasy i granicę ze Szwajcarią. Potem długie zejście przez La Peule i wioskę Ferret do La Fouly.</p>
-<p>W czerwcu po szwajcarskiej stronie przełęczy może leżeć śnieg. Gdyby trzeba było skrócić dzień: we włoskim Val Ferret latem jeździ autobus do Courmayeur (w 2026 r. od 11 czerwca do 27 września), a ze szwajcarskiego Ferret i La Fouly autobus linii 272 do Orsières. W La Fouly jest sklep i kemping.</p>
-<p class="tmb-warn">Uwaga: Grand Col Ferret to najwyższy punkt trasy, w czerwcu śnieg po północnej stronie. W szwajcarskim Val Ferret pastwiska z krowami: nie wchodzić między krowy a cielęta.</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-06.gpx" download>Pobierz ślad GPX dnia 6</a></p>
-</section>
-<section class="tmb-day" id="dzien-7" data-s="7">
-<h3>Dzień 7: La Fouly → Champex → Relais d'Arpette</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-7" role="img" aria-label="Mapa dnia 7"></div>
-<div class="tmb-prof"></div>
-<p>Najłatwiejszy dzień. Wzdłuż rzeki Drance przez Praz-de-Fort i Issert (ok. 1050 m), potem lasem do jeziora w Champex (ok. 1470 m). Do Relais d'Arpette jeszcze ok. 1,4 km w górę doliny Arpette.</p>
-<p>Dobry dzień na odpoczynek, pranie i zakupy w Champex (sklep, bankomat). Autobusy: z La Fouly linia 272 do Orsières, tam przesiadka na linię 271 do Champex (ok. 1 godz.).</p>
-<p class="tmb-warn">Uwaga: odcinek doliną bywa gorący, a podejście do Champex prowadzi lasem (kleszcze).</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-07.gpx" download>Pobierz ślad GPX dnia 7</a></p>
-</section>
-<section class="tmb-day" id="dzien-8" data-s="8">
-<h3>Dzień 8: Relais d'Arpette → Trient</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-8" role="img" aria-label="Mapa dnia 8"></div>
-<div class="tmb-prof"></div>
-<p>Wariant główny: przez Plan de l'Au na halę Bovine (ok. 2000 m) z widokiem na dolinę Rodanu i Martigny, zejście na Col de la Forclaz (1526 m) i do Trient (ok. 1300 m).</p>
-<p>Wariant przez Fenêtre d'Arpette (2665 m) prowadzi stromym rumowiskiem, z widokiem na lodowiec Trient. Tylko przy dobrej pogodzie i bez śniegu, w czerwcu często odpada. Na Col de la Forclaz jest hotel i przystanek autobusu do Martigny.</p>
-<p class="tmb-warn">Uwaga: na Bovine pastwiska z krowami. Wariant przez Fenêtre d'Arpette tylko przy dobrej pogodzie i bez śniegu, rumowisko jest niebezpieczne na mokro.</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-08.gpx" download>Pobierz ślad GPX dnia 8</a></p>
-</section>
-<section class="tmb-day" id="dzien-9" data-s="9">
-<h3>Dzień 9: Trient → Tré-le-Champ</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-9" role="img" aria-label="Mapa dnia 9"></div>
-<div class="tmb-prof"></div>
-<p>Podejście przez Les Tseppes albo przez Les Grands na Col de Balme (2191 m). Na przełęczy granica francuska i widok w głąb doliny Chamonix na cały masyw. Zejście do Le Tour albo grzbietem Aiguillette des Posettes do Tré-le-Champ.</p>
-<p>Ostatni duży podjazd z Szwajcarii. W Argentière, niedaleko Tré-le-Champ, są sklepy i kolej do Chamonix.</p>
-<p class="tmb-warn">Uwaga: Col de Balme odsłonięta, przy burzy zejść wariantem przez Le Tour albo przez Vallorcine.</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-09.gpx" download>Pobierz ślad GPX dnia 9</a></p>
-</section>
-<section class="tmb-day" id="dzien-10" data-s="10">
-<h3>Dzień 10: Tré-le-Champ → Lac Blanc</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-10" role="img" aria-label="Mapa dnia 10"></div>
-<div class="tmb-prof"></div>
-<p>Krótki, stromy dzień. Przez Aiguillette d'Argentière, drabinkami i metalowymi stopniami na Tête aux Vents (ok. 2130 m), dalej przez jeziora Chéserys do Lac Blanc (2352 m). Najbardziej znany widok na Mont Blanc z całej trasy.</p>
-<p>Drabinki są eksponowane, ale nie wymagają sprzętu. Kto ich nie chce, może iść przez Col des Montets. Wolne popołudnie nad jeziorem, o zachodzie i świcie widok jest najlepszy.</p>
-<p class="tmb-warn">Uwaga: drabinki i metalowe stopnie są eksponowane i śliskie po deszczu, przy burzy nie wchodzić (metal). Lac Blanc bywa zatłoczone w ciągu dnia. Od 1 czerwca 2027 r. wejście do Lac Blanc tylko po darmowej rezerwacji online, ok. 3 dni wcześniej (szczegóły w sekcji Rezerwacje).</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-10.gpx" download>Pobierz ślad GPX dnia 10</a></p>
-</section>
-<section class="tmb-day" id="dzien-11" data-s="11">
-<h3>Dzień 11: Lac Blanc → La Flégère → Brévent → Les Houches</h3>
-<p class="tmb-stat"></p>
-<div class="tmb-mini" id="mapa-11" role="img" aria-label="Mapa dnia 11"></div>
-<div class="tmb-prof"></div>
-<p>Zejście do La Flégère (ok. 1880 m), trawers do Planpraz i podejście na Col du Brévent i Le Brévent (2525 m) z widokiem na Mont Blanc wprost przez dolinę. Potem bardzo długie zejście przez Bellachat do Les Houches.</p>
-<p>Ok. 2000 m w dół w jednym dniu, mocno na kolana. Kolejki z La Flégère i z Brévent skracają dzień, gdyby pogoda albo nogi odmówiły.</p>
-<p class="tmb-warn">Uwaga: ok. 2000 m zejścia, kije i odpoczynki dla kolan. Na Brévent odsłonięty grzbiet, przy burzy zjechać kolejką z La Flégère albo Planpraz.</p>
-<p class="tmb-dl"><a href="gpx/tmb-dzien-11.gpx" download>Pobierz ślad GPX dnia 11</a></p>
-</section>
-
-<h3>Warianty</h3>
-<p>Oficjalne warianty TMB z OpenStreetMap. Liczby dotyczą samego odcinka wariantu, nie całego dnia.</p>
-<div class="tbl tmb-tbl"><table>
-<thead><tr><th>Dzień</th><th>Wariant</th><th>km</th><th>W górę / w dół</th><th>Najwyżej</th><th></th></tr></thead>
-<tbody><tr><td>1</td><td class="w">Col de Tricot: zamiast Col de Voza i Bionnassay: przez most wiszący pod lodowcem Bionnassay i Col de Tricot (2120 m), stromo w górę i w dół</td><td>13,4</td><td class="n">680 / 1190 m</td><td class="n">2110 m</td><td><a href="gpx/tmb-wariant-col-de-tricot.gpx" download>GPX</a></td></tr><tr><td>2</td><td class="w">Col des Fours: z Croix du Bonhomme przez Col des Fours (2665 m) prosto do Ville des Glaciers, skraca dzień 2 i 3, przy śniegu odradzany</td><td>6,6</td><td class="n">150 / 840 m</td><td class="n">2650 m</td><td><a href="gpx/tmb-wariant-col-des-fours.gpx" download>GPX</a></td></tr><tr><td>5</td><td class="w">Tête Bernarda i Mont de la Saxe: wyżej niż szlak główny, z Bertone grzbietem Mont de la Saxe przez Tête Bernarda (ok, 2530 m) i Col Sapin do Bonattiego, tylko przy dobrej pogodzie</td><td>10,0</td><td class="n">760 / 760 m</td><td class="n">2554 m</td><td><a href="gpx/tmb-wariant-tete-bernarda-i-mont-de-la-saxe.gpx" download>GPX</a></td></tr><tr><td>8</td><td class="w">Fenêtre d'Arpette: z Champex przez Fenêtre d'Arpette (2665 m) do Trient, strome rumowisko, tylko przy dobrej pogodzie i bez śniegu</td><td>10,0</td><td class="n">1100 / 1020 m</td><td class="n">2628 m</td><td><a href="gpx/tmb-wariant-fenetre-d-arpette.gpx" download>GPX</a></td></tr><tr><td>9</td><td class="w">Les Grands: z Trient przez dawne schronisko Les Grands na Col de Balme, wysoko nad lodowcem Trient, miejscami eksponowane</td><td>9,1</td><td class="n">740 / 90 m</td><td class="n">2208 m</td><td><a href="gpx/tmb-wariant-les-grands.gpx" download>GPX</a></td></tr><tr><td>9</td><td class="w">Le Tour: z Col de Balme zejście przez Le Tour do Tré-le-Champ, łatwiejsze niż grzbietem</td><td>6,2</td><td class="n">30 / 830 m</td><td class="n">2198 m</td><td><a href="gpx/tmb-wariant-le-tour.gpx" download>GPX</a></td></tr><tr><td>9</td><td class="w">Vallorcine: z Trient przez Vallorcine i Col des Montets do Tré-le-Champ, bez Col de Balme</td><td>14,3</td><td class="n">950 / 810 m</td><td class="n">2066 m</td><td><a href="gpx/tmb-wariant-vallorcine.gpx" download>GPX</a></td></tr></tbody></table></div>
-
-<h2>Szacunkowy koszt przejścia</h2>
-<p>Bez dojazdu do Les Houches i z powrotem, ten policzymy osobno. Kwoty na jedną osobę, kurs ok. 1 CHF = 1,07 €.</p>
+<h2>Dwa warianty</h2>
+<div class="tmb-cards">
+<div class="tmb-card"><h3>Ze schroniskami</h3><p>Noclegi w schroniskach i gîtes z kolacją i śniadaniem. Lżejszy plecak, ciepła kolacja i prysznic co wieczór, ale najdrożej i z rezerwacjami z dużym wyprzedzeniem.</p><a class="go" href="schroniska/">Plan dzień po dniu →</a></div>
+<div class="tmb-card"><h3>Z namiotem</h3><p>Noclegi na kempingach i legalnych polach biwakowych. O połowę taniej i bez wiązania się zaliczkami, ale cięższy plecak i zejścia do kempingów w dolinach we Włoszech.</p><a class="go" href="namiot/">Plan dzień po dniu →</a></div>
+</div>
 <div class="tbl"><table>
-<thead><tr><th>Pozycja</th><th>Kwota</th><th>Uwagi</th></tr></thead>
+<thead><tr><th></th><th>Schroniska</th><th>Namiot</th></tr></thead>
 <tbody>
-<tr><td>Noclegi we Francji i we Włoszech (7 nocy)</td><td>ok. 505 €</td><td>z kolacją i śniadaniem</td></tr>
-<tr><td>Noclegi w Szwajcarii (3 noce)</td><td>ok. 245 €</td><td>225–230 CHF</td></tr>
-<tr><td>Opłaty turystyczne</td><td>ok. 20 €</td><td>1–2,40 za noc, nie zawsze wliczone</td></tr>
-<tr><td>Prowiant na drogę (11 dni)</td><td>ok. 150 €</td><td>pakiet ze schroniska 13–14 € lub CHF, w sklepach w dolinach taniej</td></tr>
-<tr><td>Napoje, przekąski, prysznice</td><td>ok. 110 €</td><td>ok. 10 € dziennie, szacunek</td></tr>
-<tr><td>Ubezpieczenie z ratownictwem</td><td>ok. 80 €</td><td>np. Alpenverein, tak jak przy Mont Blanc (ok. 350 zł)</td></tr>
-<tr><td>Razem</td><td>ok. 1100 €</td><td>realnie 1000–1200 €, ok. 4300–5200 zł</td></tr>
+<tr><td>Dystans i podejścia</td><td>ok. 171 km, ok. 9500 m w górę</td><td>ok. 187,0 km, ok. 10 000 m w górę; ok. 18 km doliną można przejechać busem</td></tr>
+<tr><td>Koszt bez dojazdu, na osobę</td><td>ok. 1100 € (1000–1200 €)</td><td>ok. 550 € (500–650 €)</td></tr>
+<tr><td>Plecak z wodą</td><td>ok. 7–8 kg</td><td>ok. 11–14 kg</td></tr>
+<tr><td>Rezerwacje</td><td>wszystkie noce, z zaliczką; Bonatti, Lac Blanc i Elisabetta od razu</td><td>biwak na Chéserys i wejście do Lac Blanc; kempingi zwykle bez rezerwacji</td></tr>
+<tr><td>Noclegi we Włoszech</td><td>na szlaku, wysoko (Elisabetta, Maison Vieille, Bonatti)</td><td>w dolinach (Val Veny, Val Ferret), z zejściem i busem</td></tr>
+<tr><td>Niepewność na 2027 r.</td><td>czy Elisabetta będzie otwarta</td><td>zasady karty TMB we Francji, ceny kempingów</td></tr>
+<tr><td>Wygoda</td><td>kolacja, prysznic, suszenie rzeczy, ładowanie</td><td>prysznic na większości kempingów, gotowanie samemu</td></tr>
 </tbody></table></div>
-<p>Poza tym rachunkiem: nocleg przed startem w Les Houches, ewentualne wyciągi skracające podejścia, sprzęt. W schroniskach obowiązkowa jest wkładka do śpiwora (prześcieradło).</p>
+<p>Jest też wariant mieszany, z namiotem tam, gdzie wolno, i schroniskami we Włoszech: ok. 750–850 €, opisany na <a href="namiot/#mieszany">stronie wariantu z namiotem</a>.</p>
 
-<h2>Życie w schronisku</h2>
-<ul>
-<li>Przyjście zwykle po 15:00, wcześniej nie zawsze można się zameldować. Jeśli się spóźnisz albo rezygnujesz, trzeba zadzwonić, bo miejsce może przepaść.</li>
-<li>Buty trekkingowe zostają przy wejściu (półka lub suszarnia), w środku klapki, często są na miejscu. Kije też zostają przy wejściu.</li>
-<li>Kolacja o stałej porze, zwykle ok. 19:00, wspólna, jedno menu. Diety (wegetariańską, bez glutenu) zgłasza się przy rezerwacji.</li>
-<li>Śniadanie wcześnie, zwykle 6:30–7:30, skromne: chleb, masło, dżem, kawa, herbata.</li>
-<li>Pakiet na drogę (pique-nique) zamawia się wieczorem, płaci osobno.</li>
-<li>Sale wieloosobowe: obowiązkowa wkładka do śpiwora, koce są na miejscu. Zatyczki do uszu i czołówka bardzo się przydają, cisza nocna ok. 22:00.</li>
-<li>Prysznic bywa płatny i krótki (żetony), woda ciepła nie zawsze.</li>
-<li>Płatność przy wyjeździe albo wieczorem, często tylko gotówką.</li>
-<li>Ładowanie telefonu: gniazdek jest mało, powerbank to podstawa.</li>
-</ul>
-
-<h2>Wariant z namiotem</h2>
-<p>Namiot obniża koszt, ale TMB to nie jest trasa na dziki biwak. Każdy kraj, a we Francji każda gmina, ma inne zasady. Poniżej stan według oficjalnej strony rezerwacji biwaków, zestawienia La Chamoniarde i doniesień z jesieni 2026 (sprawdzone 13 grudnia 2026), uzupełniony relacjami z grupy na Facebooku „Camping the Tour du Mont Blanc” (11 tys. członków, wpisy z lat 2024–2026). Przed wyjazdem trzeba to sprawdzić jeszcze raz.</p>
-<p>Dobra wiadomość z grupy: wiele osób przechodzi całe TMB, śpiąc wyłącznie na kempingach i legalnych polach biwakowych. Na kempingach zwykle nie trzeba rezerwować, wystarczy dojść do ok. 17:00 (najpóźniej ok. 19:00, potem robi się ciasno). Koniec sierpnia to UTMB, wtedy kempingi są pełne.</p>
-<ul>
-<li><b>Francja:</b> biwak to jedna noc w jednym miejscu, namiot rozbity od 19:00 do 9:00 następnego dnia. Poza strefami albo poza tymi godzinami mandat 68 €. W rezerwatach przyrody biwak trzeba zarezerwować na <a href="https://reserve-bivouac74.fr/">reserve-bivouac74.fr</a> (dawny adres bivouac.nature-haute-savoie.fr przekierowuje tutaj). Rezerwacja jest darmowa, jedna na namiot, bez żadnych usług: na polach biwakowych nie ma wody, ognisko zakazane, kuchenka dozwolona, śmieci znosi się do doliny (schroniska ich nie przyjmują). W rezerwacie Aiguilles Rouges (Lac Blanc, Chéserys, Brévent) rezerwacja obowiązkowa od 1 czerwca do 30 września, na Chéserys limit 30 namiotów. <b>Rezerwat Les Contamines, nowe od 2026 r.:</b> od 15 czerwca do 15 września biwak zakazany w całym rezerwacie poniżej 2500 m, dozwolony tylko na dwóch polach, La Giettaz / Pont de la Rollaz (nad Nant Borrant) i La Balme, obowiązkowo po rezerwacji. Gmina urządziła też nowe pole biwakowe w parku Le Pontet u wejścia do rezerwatu. W gminie Chamonix biwak zakazany od 1992 r., poza wysokogórskim. Na Lacs Jovet biwak zakazany w lipcu i sierpniu. W dolinie Glaciers biwak tylko w Les Chapieux (ruiny przed Refuge des Mottets, popularne w grupie, to teren prywatny, nie planować).</li>
-<li><b>Francja od 2027 r., karta TMB:</b> siedem gmin francuskiej części trasy przyjęło 16 września 2026 r. zasady karty: każda noc zarezerwowana (schronisko, hotel, kemping albo wyznaczone pole biwakowe), zakaz dzikiego biwaku, w zamian płatne pola z toaletą i wodą, kontrole „brygady zielonej”. Podpis zapowiadano na grudzień 2026, wejście w życie wiosną 2027. Na 13 grudnia 2026 nie znalazłem potwierdzenia podpisu ani listy płatnych pól.</li>
-<li><b>Włochy (Dolina Aosty):</b> biwak i rozbijanie namiotu poza kempingami zakazane poniżej 2500 m, czyli prawie na całym włoskim odcinku TMB. Kara 566 €. Zostają kempingi w Val Veny i Val Ferret, wszystkie trochę poza szlakiem. Przy Lac Combal biwaku nie ma, mimo oznaczeń na niektórych mapach.</li>
-<li><b>Szwajcaria:</b> dziki biwak zakazany, tylko kempingi (La Fouly, Champex, Arpette, Trient) i płatne miejsca przy schroniskach (La Peule, Hotel de la Forclaz).</li>
-</ul>
-
-<h3>Gdzie spać z namiotem</h3>
-<div class="tbl"><table>
-<thead><tr><th>Noc</th><th>Miejsce</th><th>Uwagi</th></tr></thead>
-<tbody>
-<tr><td>0</td><td>Camping Bellevue (Les Houches) albo Les Arolles (Chamonix)</td><td>bez rezerwacji; w Chamonix karta gościa (carte d'hôte) daje darmowe pociągi w dolinie</td></tr>
-<tr><td>1</td><td>Camping Le Pontet albo nowe pole biwakowe w parku Le Pontet (Les Contamines); dalej pola Pont de la Rollaz (nad Nant Borrant) i La Balme</td><td>pola biwakowe tylko po rezerwacji na reserve-bivouac74.fr; La Balme według grupy nierówne i zatłoczone, przyjść wcześnie</td></tr>
-<tr><td>2</td><td>Oficjalne pole biwakowe Les Chapieux</td><td>toalety; według relacji z grupy bezpłatne. Rano bus do Ville des Glaciers (bilet z automatu) oszczędza ok. 1,5 h</td></tr>
-<tr><td>3</td><td>Kempingi w Val Veny: Aiguille Noire, Monte Bianco (La Sorgente), Hobo</td><td>poza szlakiem, od Lac Combal ok. 6 km drogą w dół (część busem). Hobo duży, z kuchnią (często zostawione kartusze z gazem); Aiguille Noire warto zarezerwować tego samego dnia</td></tr>
-<tr><td>4–5</td><td>Kempingi w Val Ferret: Grandes Jorasses, Tronchey</td><td>poza szlakiem, ok. 15 min busem z Courmayeur; Tronchey 15 € (2024), prysznic osobno; przy Grandes Jorasses mały sklep i pizzeria</td></tr>
-<tr><td>5 (inaczej)</td><td>Rifugio Elena</td><td>oficjalnie bez biwaku, ale zależy od kierownika; w 2026 ktoś spał w namiocie za 30 € z kolacją i prysznicem</td></tr>
-<tr><td>6</td><td>Camping des Glaciers, La Fouly, albo Alpage de La Peule (ok. 1 h za Grand Col Ferret)</td><td>La Fouly: w 2026 mniej miejsc, kemping zalecał rezerwację; ok. 17 CHF (2024), gorące prysznice, blisko sklep. La Peule: 19 € gotówką z prysznicem (2024)</td></tr>
-<tr><td>7</td><td>Camping du Relais d'Arpette, Les Rocailles lub Bon Abri (Champex)</td><td>Arpette 15 CHF z prysznicem, Bon Abri 13 CHF (cennik 2024); Les Rocailles dobry na dzień odpoczynku</td></tr>
-<tr><td>8</td><td>Hotel de la Forclaz albo kemping Le Peuty (Trient)</td><td>Forclaz: 8 CHF za namiot + 10 CHF od osoby, gorący prysznic, pralnia, spokojniej. Le Peuty: sklepik czynny tylko 16–19</td></tr>
-<tr><td>9</td><td>Auberge La Boërne (Tré-le-Champ), Camping des Montets albo Camping du Glacier (Argentière)</td><td>przy La Boërne od 2024 r. namiot tylko z wykupioną kolacją i śniadaniem (ok. 40 € w 2026); Montets prosty, wiejski</td></tr>
-<tr><td>10</td><td>Biwak Lacs des Chéserys (rezerwat Aiguilles Rouges)</td><td>rezerwacja obowiązkowa (limit 30 namiotów), według grupy ok. 3 dni wcześniej; od 2027 r. osobno rezerwacja wejścia do Lac Blanc (niżej)</td></tr>
-<tr><td>10 (inaczej)</td><td>La Flégère albo Lac du Brévent</td><td>La Flégère ma miejsce biwakowe przy schronisku (wykaz La Chamoniarde); Lac du Brévent leży w rezerwacie, więc tylko po rezerwacji. Oba do sprawdzenia na 2027 r.</td></tr>
-</tbody></table></div>
-<p>Kontakty i strony kempingów są w <a href="https://www.chamoniarde.com/images/files/tmb_bivy_25.pdf">zestawieniu La Chamoniarde (PDF)</a>. Ceny kempingów pochodzą z relacji w grupie i z wykazu schronisk La Chamoniarde z 2024 r., na 2027 r. mogą być wyższe. Według tego wykazu biwak przy schronisku (zwykle płatny, czasem z prysznicem) dopuszczają też m.in. Nant Borrant, La Balme, Nova i Chambres du Soleil w Les Chapieux, Bon Abri, Relais d'Arpette, Le Peuty, Auberge du Mont-Blanc w Trient, Écuries de Charamillon, La Flégère i Bellachat.</p>
-
-<h3>Rady z grupy</h3>
-<ul>
-<li><b>Trik z Val Veny i Val Ferret</b> (polecany przez kilka osób): namiot zostaje na 2–3 noce na jednym kempingu, a najpiękniejsze odcinki idzie się z lekkim plecakiem, dojeżdżając darmowymi busami z Courmayeur. Na przykład: Les Chapieux → Lac Combal → zejście na kemping w Val Veny; następnego dnia bus do Lac Combal i przejście przez Maison Vieille do Courmayeur; potem bus do Arnouvaz i przejście Bonatti → Bertone → Courmayeur w dół. Rano busy szybko się zapełniają, z ostatniego przystanku (Hobo) wsiada się pierwszym.</li>
-<li><b>Gaz</b> kupić w Chamonix albo Les Houches. W Courmayeur jest sklep turystyczny, ale rodzaj kartusza niepewny. <b>Śledzie</b> do namiotu zabrać z domu, ktoś nie mógł ich kupić w Chamonix (ważne przy samym bagażu podręcznym).</li>
-<li><b>Jedzenie:</b> w Courmayeur ostatnie tanie zakupy. Schroniska wydają posiłki o stałych porach, między nimi może nie być nic. Warto mieć 1–2 liofilizaty awaryjnie.</li>
-<li><b>Woda:</b> prawie wszędzie, ale filtr obowiązkowy; w upał nawet 5 l dziennie. Na polach biwakowych w rezerwatach wody nie ma.</li>
-<li><b>Śpiwór:</b> komfort ok. 0 °C wystarczył w ciepłym czerwcu na 2200 m, ale w połowie sierpnia na 2400 m rano był lód na namiocie.</li>
-<li><b>Wysoko nad Bonattim</b> (Pas entre deux Sauts, ok. 2500 m) ludzie biwakują dla widoków, ale przy burzy to złe miejsce, a w 2025 r. lisy zniszczyły tam kilka namiotów.</li>
-<li><b>Potwierdzenie rezerwacji biwaku</b> zapisać jako zrzut ekranu, na miejscu często nie ma zasięgu.</li>
-</ul>
-
-<h3>Wariant mieszany: namiot i schroniska</h3>
-<p>Najrozsądniej wygląda połączenie: schroniska tam, gdzie namiotu rozbić nie wolno albo kemping jest daleko od szlaku, namiot w pozostałe noce. Co kilka dni jest wtedy prysznic, ładowanie elektroniki, ciepła kolacja i suszenie rzeczy.</p>
-<div class="tbl"><table>
-<thead><tr><th>Noc</th><th>Nocleg</th></tr></thead>
-<tbody>
-<tr><td>1, 2</td><td>namiot (Pont de la Rollaz, Les Chapieux)</td></tr>
-<tr><td>3, 4, 5</td><td>schroniska we Włoszech (Elisabetta, Maison Vieille, Bonatti)</td></tr>
-<tr><td>6, 7, 8, 9</td><td>kempingi (La Fouly, Champex lub Arpette, Trient, Montets)</td></tr>
-<tr><td>10</td><td>Refuge du Lac Blanc albo zarezerwowany biwak</td></tr>
-</tbody></table></div>
-
-<h3>Koszt wariantów z namiotem</h3>
-<div class="tbl"><table>
-<thead><tr><th>Wariant</th><th>Koszt bez dojazdu</th><th>Uwagi</th></tr></thead>
-<tbody>
-<tr><td>Same schroniska</td><td>ok. 1100 €</td><td>wyliczenie wyżej</td></tr>
-<tr><td>Mieszany (4 schroniska, 6 nocy w namiocie)</td><td>ok. 750–850 €</td><td>schroniska ok. 300 €, kempingi ok. 50 €, reszta to jedzenie, napoje i ubezpieczenie</td></tr>
-<tr><td>Same noclegi w namiocie</td><td>ok. 500–650 €</td><td>kempingi ok. 8–20 € za noc, jedzenie gotowane samemu lub kupowane w dolinach</td></tr>
-</tbody></table></div>
-<p>Koszty wariantów z namiotem to szacunek: ceny kempingów na 2027 r. trzeba jeszcze sprawdzić. Do tego sprzęt, jeśli go nie mamy. Plecak z namiotem, śpiworem, karimatą i kuchenką jest cięższy o ok. 3–5 kg, a włoskie kempingi wydłużają niektóre dni o zejście do doliny i powrót na szlak.</p>
-
-<h2>Rezerwacje</h2>
-<ul>
-<li>Większość schronisk rezerwuje się na <a href="https://www.montourdumontblanc.com/">montourdumontblanc.com</a>. Rezerwacje na lato 2027 ruszyły 15 października 2026.</li>
-<li>Przy rezerwacji płaci się zaliczkę, nie całość. Przy rezygnacji ponad 30 dni przed noclegiem wraca 80% zaliczki. Później zwrotu nie ma, chyba że wykupi się ubezpieczenie od rezygnacji (zwraca 95% zaliczki).</li>
-<li>Refuge de la Flégère rezerwuje się osobno, przez formularz schroniska (podobno od 5 stycznia 2027).</li>
-<li>Rifugio Elisabetta: rezerwacja obowiązkowa (telefon lub e-mail, zaliczka przelewem), płatność na miejscu tylko gotówką. Na oficjalnej stronie wciąż sezon i cennik z 2024 r. (58 € z kolacją i śniadaniem w sali wieloosobowej), w regionalnym wykazie schronisk na 2026 r. go nie ma, daty rezerwacji na 2027 r. nie ogłoszono. Trzeba zapytać bezpośrednio: info@rifugioelisabetta.com, +39 350 004 1522. Zapasowo: Cabane du Combal (1968 m) lub Rifugio Monte Bianco (1700 m).</li>
-<li>Od 2027 r. kto idzie francuską część trasy bez przerwy, ma mieć rezerwację na każdą noc (karta TMB, opis w sekcji o namiocie). Szczegóły nie są jeszcze ostateczne.</li>
-<li><b>Lac Blanc od 2027 r.:</b> 16 listopada 2026 r. rada gminy Chamonix przegłosowała obowiązkową rezerwację wejścia do Lac Blanc od 1 czerwca do 30 września, na wszystkich dojściach, także kolejką. Rezerwacja ma być darmowa, online, ok. 3 dni przed wejściem, z dziennym limitem (wstępnie ok. 600 osób w czerwcu, 800–1000 w lipcu i sierpniu). Platforma jeszcze nie działa. Dotyczy naszych dni 10 i 11. Nie wiadomo, czy nocleg w Refuge du Lac Blanc albo biwak na Chéserys zwalnia z tej rezerwacji: do sprawdzenia, gdy gmina poda zasady.</li>
-</ul>
-<p>Kolejność: najpierw Bonatti, Lac Blanc i Elisabetta, bo kończą się najszybciej (razem ok. 225 € na osobę). Resztę można zarezerwować później, w dolinach jest więcej miejsc.</p>
-
-<h3>Status rezerwacji</h3>
-<p>Uzupełniane na bieżąco. Termin darmowego odwołania (80% zaliczki) to 30 dni przed noclegiem, dokładne daty wpiszemy po wyborze terminu.</p>
-<div class="tbl"><table>
-<thead><tr><th>Noc</th><th>Nocleg</th><th>Status</th><th>Zaliczka</th><th>Odwołanie do</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>Refuge de Nant Borrant</td><td class="tmb-q">do zrobienia</td><td></td><td></td></tr>
-<tr><td>2</td><td>Auberge de la Nova</td><td class="tmb-q">do zrobienia</td><td></td><td></td></tr>
-<tr><td>3</td><td>Rifugio Elisabetta Soldini</td><td class="tmb-q">do zrobienia, najpierw</td><td></td><td></td></tr>
-<tr><td>4</td><td>Rifugio Maison Vieille</td><td class="tmb-q">do zrobienia</td><td></td><td></td></tr>
-<tr><td>5</td><td>Rifugio Walter Bonatti</td><td class="tmb-q">do zrobienia, najpierw</td><td></td><td></td></tr>
-<tr><td>6</td><td>Gîte de la Léchère</td><td class="tmb-q">do zrobienia</td><td></td><td></td></tr>
-<tr><td>7</td><td>Relais d'Arpette</td><td class="tmb-q">do zrobienia</td><td></td><td></td></tr>
-<tr><td>8</td><td>Auberge Mont-Blanc</td><td class="tmb-q">do zrobienia</td><td></td><td></td></tr>
-<tr><td>9</td><td>Auberge La Boërne</td><td class="tmb-q">do zrobienia</td><td></td><td></td></tr>
-<tr><td>10</td><td>Refuge du Lac Blanc</td><td class="tmb-q">do zrobienia, najpierw</td><td></td><td></td></tr>
-</tbody></table></div>
-
-<h3>Kontakty</h3>
-<div class="tbl"><table>
-<thead><tr><th>Nocleg</th><th>Rezerwacja i kontakt</th></tr></thead>
-<tbody>
-<tr><td>Refuge de Nant Borrant</td><td><a href="https://www.monrefugepaysdumontblanc.com/uk/il4-refuge_i32362-refuge-de-nant-borrant.aspx">strona rezerwacji</a></td></tr>
-<tr><td>Auberge de la Nova</td><td><a href="https://www.montourdumontblanc.com/fr/il4-refuge_i32367-auberge-refuge-de-la-nova.aspx">montourdumontblanc.com</a>, +33 9 82 12 64 35, info@refugedelanova.com</td></tr>
-<tr><td>Rifugio Elisabetta Soldini</td><td><a href="https://www.rifugioelisabetta.com/">rifugioelisabetta.com</a>, info@rifugioelisabetta.com, +39 350 004 1522 (strona schroniska), +39 0165 844 080 (wykaz CAI)</td></tr>
-<tr><td>Rifugio Maison Vieille</td><td><a href="https://www.montourdumontblanc.com/en/refuges/rifugio-maison-vieille">montourdumontblanc.com</a>, +39 337 23 09 79, info@maisonvieille.com</td></tr>
-<tr><td>Rifugio Walter Bonatti</td><td><a href="https://www.rifugiobonatti.it/en/">rifugiobonatti.it</a>, info@rifugiobonatti.it (numery telefonów różnią się między źródłami, najlepiej ze strony schroniska)</td></tr>
-<tr><td>Gîte de la Léchère</td><td><a href="https://www.montourdumontblanc.com/fr/il4-refuge_i32397-gite-de-la-lechere.aspx">montourdumontblanc.com</a></td></tr>
-<tr><td>Relais d'Arpette</td><td><a href="https://www.montourdumontblanc.com/fr/il4-refuge_i32403-relais-d-arpette.aspx">montourdumontblanc.com</a>, +41 27 783 12 21, info@arpette.ch</td></tr>
-<tr><td>Auberge Mont-Blanc</td><td><a href="https://www.montourdumontblanc.com/index.php/en/refuges/auberge-mont-blanc">montourdumontblanc.com</a></td></tr>
-<tr><td>Auberge La Boërne</td><td><a href="https://www2.montourdumontblanc.com/en/refuges/auberge-la-boerne">montourdumontblanc.com</a>, +33 4 50 54 05 14, contact@la-boerne.fr</td></tr>
-<tr><td>Refuge du Lac Blanc</td><td>refuge-lac-blanc.fr, płatność tylko gotówką</td></tr>
-<tr><td>Kempingi i biwaki</td><td>telefony i strony w <a href="https://www.chamoniarde.com/images/files/tmb_bivy_25.pdf">zestawieniu La Chamoniarde (PDF)</a></td></tr>
-</tbody></table></div>
+<h2>Mapa</h2>
+<div id="mapa-razem" class="tmb-map" role="img" aria-label="Mapa pętli TMB z noclegami obu wariantów"></div>
+<p class="tmb-cap">Pomarańczowa linia to trasa wariantu ze schroniskami, zielona przerywana to wariant z namiotem (tam, gdzie się różnią, schodzi do kempingów w dolinach). Czarne numery to noclegi w schroniskach, zielone to noclegi w namiocie. Mapa © OpenStreetMap, SRTM, styl OpenTopoMap (CC-BY-SA).</p>
 
 <h2>Harmonogram przygotowań</h2>
 <div class="tbl"><table>
@@ -391,6 +111,7 @@
 </ul>
 
 <h2>Zaopatrzenie i woda</h2>
+<p>Numery dni według wariantu ze schroniskami. Z namiotem Courmayeur wypada w dniu 4, a dzień 9 kończy się bliżej Argentière.</p>
 <div class="tbl"><table>
 <thead><tr><th>Miejsce</th><th>Dzień</th><th>Co jest</th></tr></thead>
 <tbody>
@@ -415,7 +136,7 @@
 </ul>
 <p>Na 2 tygodnie przed wyjazdem: czy na Col de la Seigne, Col du Bonhomme, Grand Col Ferret i Fenêtre d'Arpette leży śnieg. W trasie: burze zwykle po południu, więc wcześnie wychodzić.</p>
 
-<h2>Sprzęt</h2>
+<h2 id="sprzet">Sprzęt</h2>
 <p>Szkic listy, do dopracowania. Wagi orientacyjne.</p>
 <div class="tbl"><table>
 <thead><tr><th>Rzecz</th><th>Schroniska</th><th>Namiot</th></tr></thead>
@@ -482,6 +203,7 @@ Rezerwat Les Contamines: zakaz biwaku poniżej 2500 m 15.06–15.09 poza polami 
 Lac Blanc: rezerwacja wejścia od 1 czerwca 2027 r. (uchwała gminy Chamonix z 16.11.2026).<br>
 Kolejka Dolonne (sezon 2026), bus Les Chapieux – Ville des Glaciers, autobusy w Val Ferret i do Orsières.<br>
 Drabinki na odcinku Tré-le-Champ – Lac Blanc i obejście przez Col des Montets.<br>
+Położenie kempingów i pól biwakowych na trasie (OpenStreetMap), etapy wariantu z namiotem przeliczone 13.12.2026.<br>
 Bankomaty Raiffeisen w La Fouly i Champex (wykaz banku).
 </td><td class="w">
 Rifugio Elisabetta: czy będzie otwarte w 2027 r. i za ile.<br>
@@ -490,7 +212,8 @@ Karta TMB: czy podpisana, zasady rezerwacji i lista płatnych pól biwakowych we
 Lac Blanc: limity, platforma i czy nocleg na miejscu zwalnia z rezerwacji.<br>
 Ceny kempingów na 2027 r. (dane z grupy i wykazu z 2024 r.); opłata w Les Chapieux (według grupy darmowe).<br>
 Rozkłady jazdy i daty sezonu na 2027 r.<br>
-Szczegóły w opisach etapów (na podstawie ogólnodostępnych przewodników).
+Szczegóły w opisach etapów (na podstawie ogólnodostępnych przewodników).<br>
+Busy w Val Veny i Val Ferret: rozkłady i czy są bezpłatne (według grupy tak).
 </td></tr></tbody></table></div>
 
 <h2>Do ustalenia</h2>
@@ -514,6 +237,7 @@ Szczegóły w opisach etapów (na podstawie ogólnodostępnych przewodników).
 <li><a href="https://camdewoods.com/en/tour-du-mont-blanc-refuges/">Schroniska TMB: ceny i mapa</a></li>
 <li><a href="https://www.alltrails.com/blog/planning-to-hike-the-tour-du-mont-blanc-in-2027-heres-what-might-change-and-why">Co się zmienia na TMB w 2027 r.</a></li>
 </ul>
+
   </article>
 </div>
 </main>
@@ -524,76 +248,20 @@ Szczegóły w opisach etapów (na podstawie ogólnodostępnych przewodników).
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+// Stare odnośniki do opisów dni prowadzą teraz na stronę wariantu ze schroniskami.
+if (/^#(dzien-\d+|warianty)$/.test(location.hash)) location.replace('schroniska/' + location.hash);
 (async function () {
-  const map = L.map('map', { scrollWheelZoom: false });
+  const m = L.map('mapa-razem', { scrollWheelZoom: false });
   L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM, <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }).addTo(map);
-  const data = await (await fetch('etapy.json')).json();
-  const rows = [...document.querySelectorAll('.tmb-tbl tbody tr')];
-  const lines = [];
-  const info = i => { const c = rows[i].cells; return '<b>Dzień ' + (i + 1) + '</b><br>' + c[1].textContent + '<br>' + c[2].textContent + ' km, w górę / w dół ' + c[3].textContent + ', ok. ' + c[4].textContent + (i < 10 ? '<br>Nocleg: ' + c[5].textContent : '') + '<br><a href="#dzien-' + (i + 1) + '">Opis dnia</a>'; };
-  function pick(i, zoom) {
-    lines.forEach((l, k) => l.setStyle({ weight: k === i ? 7 : 4, opacity: i === null || k === i ? .95 : .45 }));
-    rows.forEach((r, k) => r.classList.toggle('on', k === i));
-    if (i === null) return;
-    if (zoom) map.fitBounds(lines[i].getBounds(), { padding: [30, 30] });
-    lines[i].openPopup();
-  }
-  data.stages.forEach((st, i) => {
-    const l = L.polyline(st.line, { color: i % 2 ? '#1D4ED8' : '#FF6B2C', weight: 4, opacity: .95 }).addTo(map);
-    l.bindPopup(info(i)); l.on('click', () => pick(i, false)); lines.push(l);
-  });
-  data.huts.forEach((h, i) => {
-    const icon = L.divIcon({ className: '', html: '<div class="tmb-pin' + (i ? '' : ' home') + '">' + (i ? i : 'S') + '</div>', iconSize: [24, 24], iconAnchor: [12, 12] });
-    L.marker(h.ll, { icon, title: h.name }).addTo(map).bindTooltip(i ? 'Nocleg ' + i + ': ' + h.name : 'Start i meta: Les Houches');
-  });
-  const all = L.featureGroup(lines); map.fitBounds(all.getBounds(), { padding: [20, 20] });
-  const vLayer = L.layerGroup(data.variants.map(v => L.polyline(v.line, { color: '#7C3AED', weight: 3.5, opacity: .9, dashArray: '6 6' })
-    .bindPopup('<b>Wariant: ' + v.name + '</b> (dzień ' + v.day + ')<br>' + v.km.toLocaleString('pl-PL') + ' km, w górę ' + v.up + ' m, w dół ' + v.dn + ' m, najwyżej ' + v.max + ' m<br><a href="' + v.gpx + '" download>Pobierz GPX</a>'))).addTo(map);
-  const POI = { water: ['Woda pitna', '#0EA5E9'], shop: ['Sklep', '#16A34A'], atm: ['Bankomat', '#111827'] };
-  const pl = {};
-  for (const k in POI) pl[k] = L.layerGroup(data.poi.filter(x => x.t === k).map(x => L.circleMarker(x.ll, { radius: 5, color: '#fff', weight: 1.5, fillColor: POI[k][1], fillOpacity: 1 })
-    .bindTooltip(POI[k][0] + (x.n ? ': ' + x.n : '') + ', dzień ' + x.day)));
-  pl.shop.addTo(map); pl.atm.addTo(map);
-  L.control.layers(null, { 'Warianty (fioletowe)': vLayer, 'Woda pitna (niebieskie)': pl.water, 'Sklepy (zielone)': pl.shop, 'Bankomaty (czarne)': pl.atm }, { collapsed: innerWidth < 600 }).addTo(map);
-  rows.forEach((r, i) => r.addEventListener('click', () => { pick(i, true); document.getElementById('map').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }));
-  map.on('popupclose', () => pick(null));
-  // Small map per day, created when the card scrolls into view.
-  const mk = (ll, t, cls) => L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="tmb-pin' + (cls || '') + '">' + t + '</div>', iconSize: [24, 24], iconAnchor: [12, 12] }) });
-  const mini = i => {
-    const el = document.getElementById('mapa-' + (i + 1)); if (!el || el.dataset.done) return; el.dataset.done = 1;
-    const m = L.map(el, { scrollWheelZoom: false, attributionControl: true });
-    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM, OpenTopoMap (CC-BY-SA)' }).addTo(m);
-    const st = data.stages[i];
-    const line = L.polyline(st.line, { color: i % 2 ? '#1D4ED8' : '#FF6B2C', weight: 5, opacity: .95 }).addTo(m);
-    data.variants.filter(v => v.day === i + 1).forEach(v => L.polyline(v.line, { color: '#7C3AED', weight: 3.5, opacity: .9, dashArray: '6 6' })
-      .bindTooltip('Wariant: ' + v.name).addTo(m));
-    data.poi.filter(x => x.day === i + 1).forEach(x => L.circleMarker(x.ll, { radius: 4.5, color: '#fff', weight: 1.5, fillColor: POI[x.t][1], fillOpacity: 1 })
-      .bindTooltip(POI[x.t][0] + (x.n ? ': ' + x.n : '')).addTo(m));
-    mk(data.huts[i].ll, i ? i : 'S', i ? '' : ' home').bindTooltip(i ? 'Start: ' + data.huts[i].name : 'Start: Les Houches').addTo(m);
-    mk(i < 10 ? data.huts[i + 1].ll : data.huts[0].ll, i < 10 ? i + 1 : 'S', i < 10 ? '' : ' home').bindTooltip(i < 10 ? 'Nocleg: ' + data.huts[i + 1].name : 'Meta: Les Houches').addTo(m);
-    m.fitBounds(line.getBounds(), { padding: [18, 18] });
-  };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mini(+e.target.id.split('-')[1] - 1); io.unobserve(e.target); } }), { rootMargin: '300px' });
-    document.querySelectorAll('.tmb-mini').forEach(el => io.observe(el));
-  } else data.stages.forEach((_, i) => mini(i));
-  const W = 640, H = 120, P = 26;
-  const yMin = 900, yMax = 2700;
-  data.stages.forEach((st, i) => {
-    const box = document.getElementById('dzien-' + (i + 1)); if (!box) return;
-    box.querySelector('.tmb-stat').textContent = st.km.toLocaleString('pl-PL') + ' km, w górę ' + st.up + ' m, w dół ' + st.dn + ' m, najwyżej ' + st.max + ' m, marsz ok. ' + rows[i].cells[4].textContent;
-    const pr = st.prof, xMax = 23;
-    const X = k => P + k / xMax * (W - P - 6), Y = e => 8 + (yMax - e) / (yMax - yMin) * (H - 28);
-    const pts = pr.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ');
-    const col = i % 2 ? '#1D4ED8' : '#FF6B2C';
-    let g = '';
-    for (const e of [1000, 1500, 2000, 2500]) g += '<line x1="' + P + '" x2="' + (W - 6) + '" y1="' + Y(e) + '" y2="' + Y(e) + '" stroke="#D5DBDF" stroke-width=".6"/><text x="' + (P - 4) + '" y="' + (Y(e) + 3) + '" font-size="9" fill="#66717C" text-anchor="end">' + e + '</text>';
-    for (let k = 0; k <= 22; k += 2) g += '<text x="' + X(k) + '" y="' + (H - 6) + '" font-size="9" fill="#66717C" text-anchor="middle">' + k + '</text>';
-    box.querySelector('.tmb-prof').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Profil wysokości dnia ' + (i + 1) + '">' + g +
-      '<polygon points="' + X(0) + ',' + Y(yMin) + ' ' + pts + ' ' + X(pr[pr.length - 1][0]) + ',' + Y(yMin) + '" fill="' + col + '" fill-opacity=".18"/>' +
-      '<polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.6"/></svg>';
-  });
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM, <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }).addTo(m);
+  const [a, b] = await Promise.all(['etapy.json', 'etapy-namiot.json'].map(u => fetch(u).then(r => r.json())));
+  m.fitBounds(L.latLngBounds(a.stages.flatMap(s => s.line)), { padding: [20, 20] });
+  a.stages.forEach((s, i) => L.polyline(s.line, { color: '#FF6B2C', weight: 5, opacity: .9 }).bindTooltip('Schroniska, dzień ' + (i + 1) + ': ' + s.name).addTo(m));
+  b.stages.forEach((s, i) => L.polyline(s.line, { color: '#15803D', weight: 3, opacity: .95, dashArray: '7 6' }).bindTooltip('Namiot, dzień ' + (i + 1) + ': ' + s.name).addTo(m));
+  const pin = (ll, t, cls, tip) => L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="tmb-pin' + cls + '">' + t + '</div>', iconSize: [24, 24], iconAnchor: [12, 12] }) }).bindTooltip(tip).addTo(m);
+  a.huts.forEach((h, i) => i && pin(h.ll, i, '', 'Schroniska, nocleg ' + i + ': ' + h.name));
+  b.huts.forEach((h, i) => i && !h.same && pin(h.ll, h.label || i, ' tent', 'Namiot, nocleg ' + (h.label || i) + ': ' + h.name));
+  pin(a.huts[0].ll, 'S', ' home', 'Start i meta: Les Houches');
 })();
 </script>
 </body>
