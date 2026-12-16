@@ -24,6 +24,16 @@ window.tmbBigMap = function (map) {
     return b; } });
   map.addControl(new Fs());
 };
+// Szerokie tabele (klasa tmb-widetbl): na całą szerokość ekranu, z marginesem.
+(function () {
+  const go = () => document.querySelectorAll('.tmb-widetbl').forEach(el => {
+    el.style.marginLeft = ''; el.style.width = '';
+    const vw = document.documentElement.clientWidth; if (vw < 900) return;
+    const left = el.getBoundingClientRect().left, g = Math.max(24, left > 200 ? 48 : 24);
+    el.style.marginLeft = (g - left) + 'px'; el.style.width = (vw - 2 * g) + 'px';
+  });
+  go(); addEventListener('resize', go);
+})();
 (async function () {
   const box = document.getElementById('map'); if (!box) return;
   const src = new URL(box.dataset.json, location.href);

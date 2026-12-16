@@ -41,3 +41,7 @@
 html.tmb-noscroll, html.tmb-noscroll body { overflow: hidden; }
 .tmb-fs { width: 34px; height: 34px; font-size: 20px; line-height: 1; background: #fff; border: 2px solid rgba(0,0,0,.2); border-radius: 4px; cursor: pointer; background-clip: padding-box; }
 .tmb-fs:hover { background-color: #f4f4f4; }
+.tmb-widetbl table { width: 100%; }
+.tmb-all tr.sec th { padding-top: 1.1em; text-align: left; border-bottom: 1px solid currentColor; }
+.tmb-all tr.pick td { background: rgba(21,128,61,.08); }
+.tmb-widetbl { max-width: none !important; }
