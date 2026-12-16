@@ -78,7 +78,7 @@ window.tmbBigMap = function (map) {
   const lab = i => data.huts[i].label || i;
   const mini = i => {
     const el = document.getElementById('mapa-' + (i + 1)); if (!el || el.dataset.done) return; el.dataset.done = 1;
-    const m = L.map(el, { scrollWheelZoom: false }); tiles(m);
+    const m = L.map(tmbWide(el), TMB_BIG); tiles(m); tmbBigMap(m);
     const st = data.stages[i];
     const line = L.polyline(st.line, { color: i % 2 ? '#1D4ED8' : '#FF6B2C', weight: 5, opacity: .95 }).addTo(m);
     data.variants.filter(v => v.day === i + 1).forEach(v => L.polyline(v.line, { color: '#7C3AED', weight: 3.5, opacity: .9, dashArray: '6 6' })
