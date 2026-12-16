@@ -1,10 +1,35 @@
 // Mapa etapów, mapki dni i profile wysokości. Dane: plik JSON z atrybutu data-json elementu #map.
+// Duża mapa trasy: na całą szerokość ekranu, pełny ekran, obracanie (leaflet-rotate), kółko myszy po kliknięciu.
+window.TMB_BIG = { scrollWheelZoom: false, boxZoom: false, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 120, rotate: true, touchRotate: true, shiftKeyRotate: false, rotateControl: { closeOnZeroBearing: false, position: 'topleft' } };
+window.tmbWide = function (el) {
+  if (typeof el === 'string') el = document.getElementById(el);
+  el.classList.add('big'); el.style.marginLeft = ''; el.style.width = '';
+  const left = el.getBoundingClientRect().left, vw = document.documentElement.clientWidth;
+  el.style.marginLeft = -left + 'px'; el.style.width = vw + 'px'; return el;
+};
+window.tmbBigMap = function (map) {
+  const el = map.getContainer(); el.classList.add('big');
+  const fit = () => { if (!el.classList.contains('fs')) tmbWide(el); map.invalidateSize(); };
+  fit(); addEventListener('resize', fit); 
+  map.on('click', () => map.scrollWheelZoom.enable());
+  el.addEventListener('mouseleave', () => el.classList.contains('fs') || map.scrollWheelZoom.disable());
+  const Fs = L.Control.extend({ options: { position: 'topright' }, onAdd() {
+    const b = L.DomUtil.create('button', 'tmb-fs'); b.type = 'button'; b.title = 'Pełny ekran'; b.setAttribute('aria-label', 'Pełny ekran'); b.textContent = '⛶';
+    L.DomEvent.disableClickPropagation(b);
+    const set = on => { el.classList.toggle('fs', on); document.documentElement.classList.toggle('tmb-noscroll', on);
+      b.textContent = on ? '✕' : '⛶'; b.title = on ? 'Zamknij pełny ekran' : 'Pełny ekran';
+      on ? map.scrollWheelZoom.enable() : map.scrollWheelZoom.disable(); setTimeout(fit, 30); };
+    b.onclick = () => set(!el.classList.contains('fs'));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('fs')) set(false); });
+    return b; } });
+  map.addControl(new Fs());
+};
 (async function () {
   const box = document.getElementById('map'); if (!box) return;
   const src = new URL(box.dataset.json, location.href);
   const tiles = m => L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM, <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }).addTo(m);
-  const map = L.map('map', { scrollWheelZoom: false }); tiles(map);
+  const map = L.map(tmbWide('map'), TMB_BIG); tiles(map); tmbBigMap(map);
   const data = await (await fetch(src)).json();
   const rows = [...document.querySelectorAll('.tmb-tbl.etapy tbody tr')];
   const lines = [];

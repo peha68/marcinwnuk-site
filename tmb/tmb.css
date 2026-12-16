@@ -36,3 +36,8 @@
 .tmb-gear input[type=checkbox]{width:1.15em;height:1.15em;accent-color:#15803D}
 .tmb-gear td:first-child{width:2.5em;text-align:center}
 .tmb-gear td:nth-child(4){min-width:7.5em}.tmb-gear td:nth-child(3){white-space:nowrap}
+.tmb-map.big { height: min(78vh, 760px); min-height: 420px; border-radius: 0; margin-top: .8rem; margin-bottom: .8rem; }
+.tmb-map.fs { position: fixed !important; inset: 0; width: 100vw !important; height: 100vh !important; height: 100dvh !important; margin: 0 !important; z-index: 9999; }
+html.tmb-noscroll, html.tmb-noscroll body { overflow: hidden; }
+.tmb-fs { width: 34px; height: 34px; font-size: 20px; line-height: 1; background: #fff; border: 2px solid rgba(0,0,0,.2); border-radius: 4px; cursor: pointer; background-clip: padding-box; }
+.tmb-fs:hover { background-color: #f4f4f4; }

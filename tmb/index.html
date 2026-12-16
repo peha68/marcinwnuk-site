@@ -11,7 +11,7 @@
 <link rel="preload" href="/assets/fonts/SourceSerif4-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="tmb.css?v=3">
+<link rel="stylesheet" href="tmb.css?v=4">
 </head>
 <body class="pg-art">
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -59,7 +59,7 @@
 
 <h2>Mapa</h2>
 <div id="mapa-razem" class="tmb-map" role="img" aria-label="Mapa pętli TMB z noclegami obu wariantów"></div>
-<p class="tmb-cap">Pomarańczowa linia to trasa wariantu ze schroniskami, zielona przerywana to wariant z namiotem (tam, gdzie się różnią, schodzi do kempingów w dolinach). Wariant mieszany idzie pomarańczową trasą we Włoszech i zieloną w pozostałe dni. Czarne numery to noclegi w schroniskach, zielone to noclegi w namiocie. Mapa © OpenStreetMap, SRTM, styl OpenTopoMap (CC-BY-SA).</p>
+<p class="tmb-cap">Pomarańczowa linia to trasa wariantu ze schroniskami, zielona przerywana to wariant z namiotem (tam, gdzie się różnią, schodzi do kempingów w dolinach). Wariant mieszany idzie pomarańczową trasą we Włoszech i zieloną w pozostałe dni. Czarne numery to noclegi w schroniskach, zielone to noclegi w namiocie. Mapa © OpenStreetMap, SRTM, styl OpenTopoMap (CC-BY-SA). Obsługa mapy: przycisk ⛶ w prawym górnym rogu otwiera pełny ekran. Na telefonie obracasz mapę dwoma palcami, na komputerze przeciągając kompas pod przyciskami +/−, a kliknięcie kompasu przywraca północ. Kółkiem myszy przybliżasz po kliknięciu w mapę.</p>
 
 <h2>Harmonogram przygotowań</h2>
 <div class="tbl"><table>
@@ -228,14 +228,17 @@ Objazd szlaku między Prayon a Branche (dzień 7), zamknięty od lipca 2026 r.
   </div>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js"></script>
+<script src="tmb.js?v=3"></script>
 <script>
 // Stare odnośniki do opisów dni prowadzą teraz na stronę wariantu ze schroniskami.
 if (/^#(dzien-\d+|warianty)$/.test(location.hash)) location.replace('schroniska/' + location.hash);
 (async function () {
-  const m = L.map('mapa-razem', { scrollWheelZoom: false });
+  const m = L.map(tmbWide('mapa-razem'), TMB_BIG);
   L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM, <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }).addTo(m);
   const [a, b] = await Promise.all(['etapy.json', 'etapy-namiot.json'].map(u => fetch(u).then(r => r.json())));
+  tmbBigMap(m);
   m.fitBounds(L.latLngBounds(a.stages.flatMap(s => s.line)), { padding: [20, 20] });
   a.stages.forEach((s, i) => L.polyline(s.line, { color: '#FF6B2C', weight: 5, opacity: .9 }).bindTooltip('Schroniska, dzień ' + (i + 1) + ': ' + s.name).addTo(m));
   b.stages.forEach((s, i) => L.polyline(s.line, { color: '#15803D', weight: 3, opacity: .95, dashArray: '7 6' }).bindTooltip('Namiot, dzień ' + (i + 1) + ': ' + s.name).addTo(m));

@@ -11,7 +11,7 @@
 <link rel="preload" href="/assets/fonts/SourceSerif4-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="../tmb.css?v=3">
+<link rel="stylesheet" href="../tmb.css?v=4">
 </head>
 <body class="pg-art">
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -41,7 +41,7 @@
 
 <h2>Mapa etapów</h2>
 <div id="map" class="tmb-map" data-json="../etapy.json" data-kind="schroniska" role="img" aria-label="Mapa trasy Tour du Mont Blanc podzielonej na 11 etapów"></div>
-<p class="tmb-cap">Kliknij odcinek na mapie albo wiersz w tabeli, żeby zobaczyć etap. Kolejne etapy są na przemian pomarańczowe i niebieskie, numery to noclegi, fioletowe przerywane linie to warianty. W rogu mapy można włączyć punkty z wodą pitną, sklepami i bankomatami (z OpenStreetMap, mogą być niepełne). Trasa: główny szlak TMB z OpenStreetMap, mapa © OpenStreetMap, SRTM, styl OpenTopoMap (CC-BY-SA).</p>
+<p class="tmb-cap">Kliknij odcinek na mapie albo wiersz w tabeli, żeby zobaczyć etap. Kolejne etapy są na przemian pomarańczowe i niebieskie, numery to noclegi, fioletowe przerywane linie to warianty. W rogu mapy można włączyć punkty z wodą pitną, sklepami i bankomatami (z OpenStreetMap, mogą być niepełne). Trasa: główny szlak TMB z OpenStreetMap, mapa © OpenStreetMap, SRTM, styl OpenTopoMap (CC-BY-SA). Obsługa mapy: przycisk ⛶ w prawym górnym rogu otwiera pełny ekran. Na telefonie obracasz mapę dwoma palcami, na komputerze przeciągając kompas pod przyciskami +/−, a kliknięcie kompasu przywraca północ. Kółkiem myszy przybliżasz po kliknięciu w mapę.</p>
 
 <h2>Trasa i noclegi</h2>
 <p>Dystanse i przewyższenia są policzone po głównym szlaku TMB z OpenStreetMap, z wysokościami z modelu terenu SRTM 30 m, więc mogą się różnić od zegarka o kilka procent. Ceny dotyczą jednej osoby w sali wieloosobowej z kolacją i śniadaniem. <span class="tmb-ok">✓</span> to cennik na 2026, <span class="tmb-q">?</span> to cena niepewna, do potwierdzenia w schronisku.</p>
@@ -263,6 +263,7 @@
   </div>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="../tmb.js?v=2"></script>
+<script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js"></script>
+<script src="../tmb.js?v=3"></script>
 </body>
 </html>
