@@ -19,6 +19,19 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="/tmb/tmb.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tour du Mont Blanc 2027: dookoła masywu z namiotem i schroniskami","author":{"@type":"Person","name":"Marcin Wnuk","url":"https://marcinwnuk.pl/"},"inLanguage":"pl","mainEntityOfPage":"https://marcinwnuk.pl/tour-du-mont-blanc/"}</script>
+<style>
+.tmb-lista { margin-top: 2.6rem; padding: 1.4rem 1.4rem .6rem; background: #E7EBE8; border-radius: 8px; }
+.tmb-lista h2 { margin-top: 0; }
+.tmb-form { font: 400 1rem/1.5 var(--sans, system-ui, sans-serif); }
+.tmb-row { display: flex; gap: .6rem; align-items: flex-end; flex-wrap: wrap; }
+.tmb-f { flex: 1 1 16rem; display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.tmb-f input { font: inherit; font-weight: 400; font-size: 1rem; padding: .7rem .8rem; border: 1px solid #66717C; border-radius: 6px; background: #fff; }
+.tmb-c { display: flex; gap: .6rem; align-items: flex-start; margin: .9rem 0 .4rem; font-size: .88rem; line-height: 1.45; }
+.tmb-c input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: #FF6B2C; }
+.tmb-hp { position: absolute; left: -9999px; }
+.tmb-msg { min-height: 1.4em; font-weight: 600; margin: .4rem 0; }
+.tmb-msg.ok { color: #15803D; } .tmb-msg.err { color: #B42318; }
+</style>
 </head>
 <body class="pg-art">
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -67,7 +80,18 @@
 <li><b>Rezerwacje:</b> schroniska we Włoszech jak najwcześniej, biwaki we Francji wiosną, a wejście do rezerwatu nad Lac Blanc na kilka dni przed.</li>
 </ul>
 
-<aside class="art-note"><p>Z tej wyprawy powstanie ebook, tak jak z wejścia na Mont Blanc: pełny plan dzień po dniu, noclegi z cenami i rezerwacjami, ślady GPX, sprzęt z wagami, rzeczywiste czasy przejść i to, co wyjdzie dopiero na szlaku. Zdjęcia i filmy z gór pokazuję na Instagramie <a href="https://www.instagram.com/widoknatatry/" rel="me noopener">@widoknatatry</a>.</p></aside>
+<section class="tmb-lista" id="lista">
+<h2>Ebook o Tour du Mont Blanc</h2>
+<p>Z tej wyprawy powstanie ebook, tak jak z wejścia na Mont Blanc: pełny plan dzień po dniu, noclegi z cenami i rezerwacjami, ślady GPX, sprzęt z wagami, rzeczywiste czasy przejść i to, co wyjdzie dopiero na szlaku. Zostaw adres, a dam znać, gdy będzie gotowy.</p>
+<form class="tmb-form" method="post" action="https://mb.marcinwnuk.pl/lista/zapis.php" novalidate>
+  <input type="hidden" name="lista" value="tmb"><input type="hidden" name="t0" value="">
+  <p class="tmb-hp" aria-hidden="true"><label>Nie wypełniaj <input name="www" tabindex="-1" autocomplete="off"></label></p>
+  <div class="tmb-row"><label class="tmb-f"><span>Adres e-mail</span><input type="email" name="email" required autocomplete="email" placeholder="twoj@adres.pl"></label><button class="btn btn-p" type="submit">Daj mi znać</button></div>
+  <label class="tmb-c"><input type="checkbox" name="zgoda" value="1" required> <span>Zgadzam się na wiadomość e-mail o premierze ebooka o Tour du Mont Blanc. Bez reklam i newslettera, wypisać się można jednym kliknięciem. Szczegóły w <a href="https://mb.marcinwnuk.pl/lista/prywatnosc.php">informacji o prywatności</a>.</span></label>
+  <p class="tmb-msg" role="status" aria-live="polite"></p>
+</form>
+<p class="tmb-cap">Po zapisie przyjdzie mail z linkiem potwierdzającym. Bez potwierdzenia adres zniknie po 7 dniach. Zdjęcia i filmy z gór pokazuję na Instagramie <a href="https://www.instagram.com/widoknatatry/" rel="me noopener">@widoknatatry</a>.</p>
+</section>
   </article>
   <aside class="art-cta"><p class="art-cta-h">Na razie: Mont Blanc</p><p>166 stron o wejściu na Mont Blanc drogą normalną przez Goûter: ekipa, rezerwacje, budżet, sprzęt, aklimatyzacja, dzień po dniu, jedenaście błędów i dziesięć checklist do druku.</p><a class="btn btn-p" href="/mont-blanc/">Zobacz ebook „Mont Blanc”</a></aside>
 </div>
@@ -97,6 +121,24 @@
   pin(d.huts[0].ll, 'S', 'Start i meta: Les Houches', ' home');
   [[45.75091, 6.80795, 'Col de la Seigne, 2516 m: granica Francji i Włoch'], [45.79165, 6.97252, 'Courmayeur'], [45.89129, 7.07865, 'Grand Col Ferret, 2537 m: granica Włoch i Szwajcarii'], [46.02988, 7.11686, 'Champex'], [46.02745, 6.95749, 'Col de Balme, 2191 m: granica Szwajcarii i Francji'], [45.98, 6.89091, 'Lac Blanc']]
     .forEach(([a, b, t]) => L.circleMarker([a, b], { radius: 5, color: '#0F1419', weight: 2, fillColor: '#F3F5F2', fillOpacity: 1 }).bindTooltip(t).addTo(m));
+})();
+</script>
+<script>
+(() => {
+  const f = document.querySelector('.tmb-form'); if (!f) return;
+  f.t0.value = Date.now(); const msg = f.querySelector('.tmb-msg'), btn = f.querySelector('button');
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); msg.className = 'tmb-msg'; msg.textContent = '';
+    if (!f.email.value.includes('@')) { msg.className = 'tmb-msg err'; msg.textContent = 'Podaj poprawny adres e-mail.'; return; }
+    if (!f.zgoda.checked) { msg.className = 'tmb-msg err'; msg.textContent = 'Zaznacz zgodę na wiadomość o premierze.'; return; }
+    btn.disabled = true;
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      const j = await r.json(); msg.className = 'tmb-msg ' + (j.stan === 'ok' ? 'ok' : 'err'); msg.textContent = j.msg;
+      if (j.stan === 'ok') f.email.value = '';
+    } catch (_) { f.submit(); }
+    btn.disabled = false;
+  });
 })();
 </script>
 </body>
