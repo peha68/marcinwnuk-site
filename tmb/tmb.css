@@ -50,3 +50,8 @@ html.tmb-noscroll, html.tmb-noscroll body { overflow: hidden; }
 .tmb-nav { flex-wrap: nowrap; width: max-content; max-width: calc(100vw - 2 * var(--gutter, 20px)); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
 .tmb-nav::-webkit-scrollbar { display: none; }
 .tmb-nav a { white-space: nowrap; flex: none; }
+/* okruszki */
+.tmb-crumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .4rem; margin: 0; padding: 0; line-height: 1.4; }
+.tmb-crumb li { margin: 0; }
+.tmb-crumb li + li::before { content: "/"; margin-right: .4rem; opacity: .45; }
+.tmb-crumb [aria-current] { opacity: .75; }
