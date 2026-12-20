@@ -429,3 +429,14 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .art-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .art-pair img, .art-wide img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .art-pair figcaption, .art-wide figcaption { grid-column: 1 / -1; margin-top: .5rem; font: 400 .88rem/1.45 var(--sans); color: var(--rock); }
+
+/* następny projekt: TMB (strona ebooka i poradniki) */
+.next-tmb { background: var(--firn); color: var(--granite); padding: clamp(56px, 7vw, 96px) 0; }
+.next-tmb-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+.next-tmb-k { font: 600 .95rem/1.3 var(--sans); color: var(--signal); margin: 0 0 .6rem; }
+.next-tmb h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); margin: 0 0 1rem; }
+.next-tmb p:last-child { font: 400 1.15rem/1.55 var(--serif); margin: 0; }
+.next-tmb-b { display: grid; gap: .7rem; }
+@media (max-width: 860px) { .next-tmb-in { grid-template-columns: 1fr; } }
+.art-next { font: 400 1rem/1.5 var(--sans); color: var(--rock); margin: 1.2rem 0 0; }
+.art-next a { color: var(--granite); }
