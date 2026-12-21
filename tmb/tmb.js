@@ -1,3 +1,4 @@
+const TMB_EN = document.documentElement.lang === 'en';
 // Mapa etapów, mapki dni i profile wysokości. Dane: plik JSON z atrybutu data-json elementu #map.
 // Duża mapa trasy: na całą szerokość ekranu, pełny ekran, obracanie (leaflet-rotate), kółko myszy po kliknięciu.
 window.TMB_BIG = { scrollWheelZoom: false, boxZoom: false, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 120, rotate: true, touchRotate: true, shiftKeyRotate: false, rotateControl: { closeOnZeroBearing: false, position: 'topleft' } };
@@ -14,10 +15,10 @@ window.tmbBigMap = function (map) {
   map.on('click', () => map.scrollWheelZoom.enable());
   el.addEventListener('mouseleave', () => el.classList.contains('fs') || map.scrollWheelZoom.disable());
   const Fs = L.Control.extend({ options: { position: 'topright' }, onAdd() {
-    const b = L.DomUtil.create('button', 'tmb-fs'); b.type = 'button'; b.title = 'Pełny ekran'; b.setAttribute('aria-label', 'Pełny ekran'); b.textContent = '⛶';
+    const b = L.DomUtil.create('button', 'tmb-fs'); b.type = 'button'; b.title = TMB_EN ? 'Full screen' : 'Pełny ekran'; b.setAttribute('aria-label', b.title); b.textContent = '⛶';
     L.DomEvent.disableClickPropagation(b);
     const set = on => { el.classList.toggle('fs', on); document.documentElement.classList.toggle('tmb-noscroll', on);
-      b.textContent = on ? '✕' : '⛶'; b.title = on ? 'Zamknij pełny ekran' : 'Pełny ekran';
+      b.textContent = on ? '✕' : '⛶'; b.title = on ? (TMB_EN ? 'Exit full screen' : 'Zamknij pełny ekran') : (TMB_EN ? 'Full screen' : 'Pełny ekran');
       on ? map.scrollWheelZoom.enable() : map.scrollWheelZoom.disable(); setTimeout(fit, 30); };
     b.onclick = () => set(!el.classList.contains('fs'));
     addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('fs')) set(false); });
