@@ -417,6 +417,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .home-tiles { grid-template-columns: 1fr; }
 }
 .buy-price { font: 900 clamp(2.6rem, 6vw, 3.4rem)/1 var(--display); letter-spacing: -.02em; margin: 0 0 .5rem; }
+.buy-eur { font: 600 1.1rem/1 var(--sans); letter-spacing: 0; color: rgba(243, 245, 242, .7); }
 .buy-promo { font: 600 .95rem/1.4 var(--sans); color: var(--signal-2); margin: 0 0 1.3rem; }
 .buy-alt { display: grid; gap: .7rem; margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line-d); }
 .buy-box .buy-alt .btn { justify-content: space-between; gap: 1rem; }
