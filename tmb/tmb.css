@@ -20,6 +20,8 @@
 .tmb-prof svg { display: block; width: 100%; height: auto; margin: 0 0 .9rem; }
 .tmb-dl a { font: 600 .95rem/1 var(--sans); }
 .tmb-warn { font: 400 .95rem/1.55 var(--sans); background: #FFF4EC; border-left: 3px solid var(--signal); padding: .6rem .9rem; border-radius: 0 6px 6px 0; }
+.tmb-box { font: 400 .95rem/1.55 var(--sans); background: #EEF6F0; border-left: 3px solid #2E7D4F; padding: .6rem .9rem .3rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.tmb-box p { margin: 0 0 .4rem; } .tmb-box ul { margin: 0 0 .4rem; padding-left: 1.2rem; }
 .leaflet-control-layers { font: 400 12px/1.4 var(--sans); }
 .tmb-mini { height: 280px; margin: .2rem 0 .9rem; border-radius: 6px; overflow: hidden; background: #E7EBE8; }
 @media (max-width: 760px) { .tmb-mini { height: 240px; } }
