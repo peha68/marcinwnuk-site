@@ -47,7 +47,7 @@ Instrukcja dla Claude Code. Odpowiadaj po polsku. Właściciel: Marcin Wnuk (Git
 
 ## Zadania do zrobienia
 1. 1.01.2027: na `/mont-blanc/` zmienić cenę w `.buy-box` na 59 zł i usunąć `.buy-promo`; na stronie głównej zmienić notkę o cenie.
-2. Płatności kartą: wniosek w Paynow (znaki kart są już w sklepie); w czasie weryfikacji nie zmieniać regulaminu ani strony sklepu.
+2. Płatności kartą: działają (sprawdzone 21.12.2026 przez API Paynow: BLIK, szybkie przelewy, karta, Google Pay). Płatności w EUR Paynow na tym koncie nie oferuje (pusta lista metod dla EUR); wersję EN można sprzedawać w PLN, zagraniczni kupujący płacą kartą.
 
 ## Licznik odwiedzin
 Każda strona ma przed `</body>` skrypt `/assets/js/licznik.js` (bez cookies). Wysyła odsłony i kliknięcia (Kup, próbka audio, zapis na listę, linki na zewnątrz) do `https://sklep.marcinwnuk.pl/r.php`. Zestawienie jest w panelu sklepu, w zakładce „Ruch”. Nowe strony też muszą mieć ten skrypt. Ten sam plik leży w sklepie (`public_html/assets/js/licznik.js`): przy zmianie podmień oba.
