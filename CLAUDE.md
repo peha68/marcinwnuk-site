@@ -28,7 +28,7 @@ Instrukcja dla Claude Code. Odpowiadaj po polsku. Właściciel: Marcin Wnuk (Git
 ## Stan na 16.11.2026
 - DNS domeny jest w Simply.com (NIE zmieniać serwerów NS). Rekordy: 4× A i 4× AAAA GitHub Pages dla `marcinwnuk.pl`, CNAME `www` → `peha68.github.io`, A `mb` → `91.237.52.247` (serwer cyber_Folks).
 - GitHub Pages włączone (main, root), certyfikat wydany, „Enforce HTTPS” włączone (13.11.2026).
-- Sprzedaż (od 19.11.2026, kody dla listy premierowej wysłane 19.11): na `/mont-blanc/` przycisk `#buyBtn` „Kup ebook” prowadzi do `https://sklep.marcinwnuk.pl/mont-blanc`; na stronie głównej notka o cenie premierowej. Od 21.12.2026 na `/en/mont-blanc/` przycisk prowadzi do `https://sklep.marcinwnuk.pl/mont-blanc-on-your-own` (angielski ebook „Mont Blanc on Your Own”, PDF 178 stron + EPUB + paczka; cena w złotówkach, bo Paynow nie ma EUR: PLN 59 do 31.01.2027, potem PLN 69; przy cenie dopisek „about €”). Od 20.12.2026 pod „Kup ebook” są też przyciski `.buy-alt`: audiobook 39 zł (`sklep.marcinwnuk.pl/mont-blanc-audiobook`) i ebook + audiobook 69 zł (`/mont-blanc-zestaw`). Nie robić sztucznych liczników (zakazany fałszywy dowód społeczny). Cena w ramce: 49 zł, cena premierowa do 31.12.2026, od 1.01.2027 59 zł (sklep przełącza się sam; na stronie trzeba wtedy zmienić `.buy-price`/`.buy-promo` i notkę na stronie głównej).
+- Sprzedaż (od 19.11.2026, kody dla listy premierowej wysłane 19.11): na `/mont-blanc/` przycisk `#buyBtn` „Kup ebook” prowadzi do `https://sklep.marcinwnuk.pl/mont-blanc`; na stronie głównej notka o cenie premierowej. Od 21.12.2026 na `/en/mont-blanc/` przycisk prowadzi do `https://sklep.marcinwnuk.pl/mont-blanc-on-your-own` (angielski ebook „Mont Blanc on Your Own”, PDF 178 stron + EPUB + paczka; cena w złotówkach, bo Paynow nie ma EUR: PLN 59 do 31.01.2027, potem PLN 69; przy cenie dopisek „about €”, liczony w przeglądarce z kursu średniego NBP, w sklepie po stronie serwera, `kurs_eur()` w lib.php). Od 20.12.2026 pod „Kup ebook” są też przyciski `.buy-alt`: audiobook 39 zł (`sklep.marcinwnuk.pl/mont-blanc-audiobook`) i ebook + audiobook 69 zł (`/mont-blanc-zestaw`). Nie robić sztucznych liczników (zakazany fałszywy dowód społeczny). Cena w ramce: 49 zł, cena premierowa do 31.12.2026, od 1.01.2027 59 zł (sklep przełącza się sam; na stronie trzeba wtedy zmienić `.buy-price`/`.buy-promo` i notkę na stronie głównej).
 
 ## Subdomena mb.marcinwnuk.pl (działa od 13.11.2026)
 - Strona aktualizacji i plików jest na cyber_Folks (`s138.cyber-folks.pl`, port SSH 222), w `~/domains/mb.marcinwnuk.pl/public_html/`. HTTPS z Let's Encrypt i wymuszenie HTTPS są włączone w DirectAdmin.
@@ -47,7 +47,7 @@ Instrukcja dla Claude Code. Odpowiadaj po polsku. Właściciel: Marcin Wnuk (Git
 
 ## Zadania do zrobienia
 1. 1.01.2027: na `/mont-blanc/` zmienić cenę w `.buy-box` na 59 zł i usunąć `.buy-promo`; na stronie głównej zmienić notkę o cenie.
-2. 1.02.2027: na `/en/mont-blanc/` zmienić cenę na PLN 69 (about €16) i usunąć `.buy-promo` (sklep przełącza się sam).
+2. 1.02.2027: na `/en/mont-blanc/` zmienić cenę na PLN 69 (`data-pln="69"`, euro przelicza skrypt z kursu NBP) i usunąć `.buy-promo` (sklep przełącza się sam).
 3. Płatności kartą: działają (sprawdzone 21.12.2026 przez API Paynow: BLIK, szybkie przelewy, karta, Google Pay). Płatności w EUR Paynow na tym koncie nie oferuje (pusta lista metod dla EUR); wersję EN można sprzedawać w PLN, zagraniczni kupujący płacą kartą.
 
 ## Licznik odwiedzin
