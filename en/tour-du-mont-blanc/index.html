@@ -17,24 +17,25 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/InterDisplay-Black.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/SourceSerif4-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=24">
+<link rel="stylesheet" href="/assets/css/site.css?v=25">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="/tmb/tmb.css?v=8">
+<link rel="stylesheet" href="/tmb/tmb.css?v=11">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tour du Mont Blanc 2027: around the massif with a tent and huts","author":{"@type":"Person","name":"Marcin Wnuk","url":"https://marcinwnuk.pl/"},"inLanguage":"en","mainEntityOfPage":"https://marcinwnuk.pl/en/tour-du-mont-blanc/"}</script>
 <style>
 .art-body ol.tmb-log { list-style: none; padding: 0; margin: 0 0 1.6rem; border-left: 2px solid #C9D1CD; }
 .art-body ol.tmb-log li { position: relative; padding: 0 0 .9rem 1.3rem; margin: 0; }
 .art-body ol.tmb-log li::before { content: ""; position: absolute; left: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: #15803D; }
-.art-body ol.tmb-log time { display: block; font: 600 .85rem/1.5 var(--sans, system-ui, sans-serif); color: #66717C; }
+.art-body ol.tmb-log time { display: block; font: 600 .85rem/1.5 var(--sans, system-ui, sans-serif); color: #5A6570; }
 .art-body ul.tmb-post { list-style: none; padding: 0; margin: 0 0 1.4rem; }
 .art-body ul.tmb-post li { position: relative; padding-left: 1.8rem; margin: .5rem 0; }
-.art-body ul.tmb-post li::before { content: "○"; position: absolute; left: .2rem; color: #66717C; font-family: var(--sans, system-ui, sans-serif); }
+.art-body ul.tmb-post li::before { content: "○"; position: absolute; left: .2rem; color: #5A6570; font-family: var(--sans, system-ui, sans-serif); }
 .tmb-lista { margin-top: 2.6rem; padding: 1.4rem 1.4rem .6rem; background: #E7EBE8; border-radius: 8px; }
 .tmb-lista h2 { margin-top: 0; }
 .tmb-form { font: 400 1rem/1.5 var(--sans, system-ui, sans-serif); }
 .tmb-row { display: flex; gap: .6rem; align-items: flex-end; flex-wrap: wrap; }
 .tmb-f { flex: 1 1 16rem; display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
-.tmb-f input { font: inherit; font-weight: 400; font-size: 1rem; padding: .7rem .8rem; border: 1px solid #66717C; border-radius: 6px; background: #fff; }
+.tmb-f input { font: inherit; font-weight: 400; font-size: 1rem; padding: .7rem .8rem; border: 1px solid #5A6570; border-radius: 6px; background: #fff; }
+.tmb-f input[aria-invalid] { border-color: #B42318; box-shadow: 0 0 0 1px #B42318; }
 .tmb-c { display: flex; gap: .6rem; align-items: flex-start; margin: .9rem 0 .4rem; font-size: .88rem; line-height: 1.45; }
 .tmb-c input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: #FF6B2C; }
 .tmb-hp { position: absolute; left: -9999px; }
@@ -114,9 +115,9 @@
 <form class="tmb-form" method="post" action="https://mb.marcinwnuk.pl/lista/zapis.php" novalidate>
   <input type="hidden" name="lista" value="tmb-en"><input type="hidden" name="t0" value="">
   <p class="tmb-hp" aria-hidden="true"><label>Leave empty <input name="www" tabindex="-1" autocomplete="off"></label></p>
-  <div class="tmb-row"><label class="tmb-f"><span>Email address</span><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><button class="btn btn-p" type="submit">Let me know</button></div>
-  <label class="tmb-c"><input type="checkbox" name="zgoda" value="1" required> <span>I agree to receive an email about the launch of the Tour du Mont Blanc ebook. No ads and no newsletter, unsubscribe with one click. Details in the <a href="https://mb.marcinwnuk.pl/lista/prywatnosc.php?l=en">privacy notice</a>.</span></label>
-  <p class="tmb-msg" role="status" aria-live="polite"></p>
+  <div class="tmb-row"><label class="tmb-f"><span>Email address</span><input type="email" name="email" required autocomplete="email" aria-describedby="tmb-msg" placeholder="you@example.com"></label><button class="btn btn-p" type="submit">Let me know</button></div>
+  <label class="tmb-c"><input type="checkbox" name="zgoda" value="1" aria-describedby="tmb-msg" required> <span>I agree to receive an email about the launch of the Tour du Mont Blanc ebook. No ads and no newsletter, unsubscribe with one click. Details in the <a href="https://mb.marcinwnuk.pl/lista/prywatnosc.php?l=en">privacy notice</a>.</span></label>
+  <p class="tmb-msg" id="tmb-msg" role="status" aria-live="polite"></p>
 </form>
 <p class="tmb-cap">After signing up you will get an email with a confirmation link. Without confirmation the address is removed after 7 days. I post photos and videos from the mountains on Instagram at <a href="https://www.instagram.com/widoknatatry/" rel="me noopener">@widoknatatry</a>.</p>
 </section>
@@ -133,7 +134,7 @@
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js"></script>
-<script src="/tmb/tmb.js?v=6"></script>
+<script src="/tmb/tmb.js?v=7"></script>
 <script>
 (async function () {
   const m = L.map(tmbWide('mapa-tmb'), TMB_BIG);
@@ -154,11 +155,12 @@
 <script>
 (() => {
   const f = document.querySelector('.tmb-form'); if (!f) return;
+  const bad = (el, t) => { msg.className = 'tmb-msg err'; msg.textContent = t; el.setAttribute('aria-invalid', 'true'); el.focus(); };
   f.t0.value = Date.now(); const msg = f.querySelector('.tmb-msg'), btn = f.querySelector('button');
   f.addEventListener('submit', async e => {
-    e.preventDefault(); msg.className = 'tmb-msg'; msg.textContent = '';
-    if (!f.email.value.includes('@')) { msg.className = 'tmb-msg err'; msg.textContent = 'Please enter a valid email address.'; return; }
-    if (!f.zgoda.checked) { msg.className = 'tmb-msg err'; msg.textContent = 'Please tick the consent box.'; return; }
+    e.preventDefault(); msg.className = 'tmb-msg'; msg.textContent = ''; [f.email, f.zgoda].forEach(x => x.removeAttribute('aria-invalid'));
+    if (!f.email.value.includes('@')) { bad(f.email, 'Please enter a valid email address.'); return; }
+    if (!f.zgoda.checked) { bad(f.zgoda, 'Please tick the consent box.'); return; }
     btn.disabled = true;
     try {
       const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
@@ -169,6 +171,7 @@
   });
 })();
 </script>
+<script src="/assets/js/menu.js?v=1" defer></script>
 <script src="/assets/js/licznik.js?v=1" defer></script>
 </body>
 </html>

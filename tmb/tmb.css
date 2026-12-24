@@ -4,12 +4,12 @@
 .tmb-tbl td.n { white-space: nowrap; }
 .tmb-tbl td.w { min-width: 9rem; }
 .tmb-ok { color: #2E7D4F; font-weight: 600; }
-.tmb-q { color: #C4481A; font-weight: 600; }
+.tmb-q { color: var(--rust); font-weight: 600; }
 .tmb-map { height: 520px; margin: .5rem 0 .8rem; border-radius: 6px; overflow: hidden; background: #E7EBE8; }
 @media (max-width: 760px) { .tmb-map { height: 420px; margin-inline: calc(-1 * var(--gutter)); border-radius: 0; } }
 .tmb-pin { width: 24px; height: 24px; border-radius: 50%; background: #0F1419; color: #F3F5F2; border: 2px solid #F3F5F2;
   font: 700 11px/20px Inter, system-ui, sans-serif; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
-.tmb-pin.home { background: #FF6B2C; }
+.tmb-pin.home { background: #FF6B2C; color: #0F1419; }
 .tmb-pin.tent { background: #15803D; }
 .tmb-cap { font: 400 .85rem/1.45 var(--sans); color: var(--rock); }
 .tmb-tbl tbody tr { cursor: pointer; }

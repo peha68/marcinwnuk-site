@@ -4,7 +4,7 @@ const TMB_EN = document.documentElement.lang === 'en';
 window.TMB_BIG = { scrollWheelZoom: false, boxZoom: false, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 120, rotate: true, touchRotate: true, shiftKeyRotate: false, rotateControl: { closeOnZeroBearing: false, position: 'topleft' } };
 window.tmbWide = function (el) {
   if (typeof el === 'string') el = document.getElementById(el);
-  el.classList.add('big'); el.style.marginLeft = ''; el.style.width = '';
+  el.classList.add('big'); el.style.marginLeft = '0'; el.style.width = '';
   const left = el.getBoundingClientRect().left, vw = document.documentElement.clientWidth;
   el.style.marginLeft = -left + 'px'; el.style.width = vw + 'px'; return el;
 };
@@ -104,8 +104,8 @@ window.tmbBigMap = function (map) {
     const pts = pr.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ');
     const col = i % 2 ? '#1D4ED8' : '#FF6B2C';
     let g = '';
-    for (const e of [1000, 1500, 2000, 2500]) g += '<line x1="' + P + '" x2="' + (W - 6) + '" y1="' + Y(e) + '" y2="' + Y(e) + '" stroke="#D5DBDF" stroke-width=".6"/><text x="' + (P - 4) + '" y="' + (Y(e) + 3) + '" font-size="9" fill="#66717C" text-anchor="end">' + e + '</text>';
-    for (let k = 0; k <= 22; k += 2) g += '<text x="' + X(k) + '" y="' + (H - 6) + '" font-size="9" fill="#66717C" text-anchor="middle">' + k + '</text>';
+    for (const e of [1000, 1500, 2000, 2500]) g += '<line x1="' + P + '" x2="' + (W - 6) + '" y1="' + Y(e) + '" y2="' + Y(e) + '" stroke="#D5DBDF" stroke-width=".6"/><text x="' + (P - 4) + '" y="' + (Y(e) + 3) + '" font-size="9" fill="#5A6570" text-anchor="end">' + e + '</text>';
+    for (let k = 0; k <= 22; k += 2) g += '<text x="' + X(k) + '" y="' + (H - 6) + '" font-size="9" fill="#5A6570" text-anchor="middle">' + k + '</text>';
     day.querySelector('.tmb-prof').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Profil wysokości dnia ' + (i + 1) + '">' + g +
       '<polygon points="' + X(0) + ',' + Y(yMin) + ' ' + pts + ' ' + X(pr[pr.length - 1][0]) + ',' + Y(yMin) + '" fill="' + col + '" fill-opacity=".18"/>' +
       '<polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.6"/></svg>';
